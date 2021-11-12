@@ -14,3 +14,5 @@ Abstraction and Interface
 13.where temp variables are stored in which db
 
 
+Can we self host Web API?
+You can self-host a web API in your own host process. New applications should use OWIN to self-host Web API. See Use OWIN to Self-Host ASP.NET Web API 2
