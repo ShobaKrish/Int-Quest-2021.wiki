@@ -212,3 +212,35 @@ Singleton Objects can have constructor while Static Class cannot.
 Singleton Objects can dispose but not static class.
 Singleton Objects can clone but not with static class.
 
+-------
+
+IN SQL Server using Common Table Expression or CTE, ## we can find the second highest salary: 
+
+WITH T AS
+(
+SELECT *
+   DENSE_RANK() OVER (ORDER BY Salary Desc) AS Rnk
+FROM Employees
+)
+SELECT Name
+FROM T
+WHERE Rnk=2;
+
+## sECOND LARGEST WITHOUT USING cte
+
+SELECT name, MAX(salary) AS salary 
+FROM employee 
+WHERE salary <> (SELECT MAX(salary) 
+FROM employee);
+------
+
+## How to find the third largest salary? 
+Simple, we can do one more nesting.  
+
+SELECT name, MAX(salary) AS salary
+  FROM employee
+ WHERE salary < (SELECT MAX(salary) 
+                 FROM employee
+                 WHERE salary < (SELECT MAX(salary)
+                 FROM employee)
+                ); 
