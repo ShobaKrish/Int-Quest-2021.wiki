@@ -161,3 +161,54 @@ while throw does not reset stack trace and you will get information about origin
 -------------------------
 ## Table scan and CI scan
 when a table has a Clustered Index it will do a Clustered Index Scan and when the table does not have a clustered index it will do a Table Scan.  Since this table does not have a clustered index and there is not a WHERE clause SQL Server scans the entire table to return all rows. 
+
+---------
+
+## best way to handle exception
+
+Use throw instead of throw ex.
+Log the exception object while logging exceptions.
+Avoid catch block that just rethrows it.
+Do not swallow the exception.
+Throw exceptions instead of returning an error code.
+Common failure conditions should be handled without throwing exceptions.
+Use grammatically correct and meaningful error messages.
+ApplicationException should never be thrown from code.
+Use the predefined exception types.
+End custom exception class names with the word Exception.
+
+-----
+ 
+
+## What is Singleton design pattern with example?
+ 
+Use the Singleton pattern when a class in your program should have just a single instance available to all clients; 
+for example, ## a single database object shared by different parts of the program
+
+
+##  The following are the common characteristics of a singleton pattern.
+Private and parameterless single constructor
+Sealed class.
+Static variable to hold a reference to the single created instance
+A public and static way of getting the reference to the created instance.
+
+Advantages of Singleton Design Pattern
+ 
+## The advantages of a Singleton Pattern are,
+Singleton pattern can implement interfaces.
+Can be lazy-loaded and has Static Initialization.
+It helps to hide dependencies.
+It provides a single point of access to a particular instance, so it is easy to maintain.
+Disadvantages of Singleton Design Pattern
+ 
+## The disadvantages of a Singleton Pattern are,
+Unit testing is a bit difficult as it introduces a global state into an application
+Reduces the potential for parallelism within a program by locking.
+
+## SINGLETON VS STATIC CLASS
+A Singleton can implement interfaces, inherit from other classes and allow inheritance. While a static class cannot inherit their instance members. So Singleton is more flexible than static classes and can maintain state.
+Singleton Objects stored on heap while static class stored in stack.
+Singleton Objects can have constructor while Static Class cannot.
+Singleton Objects can dispose but not static class.
+Singleton Objects can clone but not with static class.
+
