@@ -1,3 +1,4 @@
+
 1. Singleton class
 2. Iqueryable and Ienumerable diff
 3.Linq left join
@@ -353,10 +354,13 @@ Public Student(ILogWriter writer)
 }  
 
 ================
-## Rank
+## Rank (Second highest salary)
 
 select EMPID, Name,Salary,  
 RANK() over (order by Salary desc) as _Rank,  
 DENSE_RANK () over (order by Salary desc) as DenseRank ,  
 ROW_NUMBER() over (order by Salary desc) as RowNumber from Employee
-  [rank](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/rank-denserank-and-rownumber-functions-in-sql-server/Images/image003.jpg)
+
+![Rank ](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/rank-denserank-and-rownumber-functions-in-sql-server/Images/image003.jpg)
+
+====================
