@@ -29,8 +29,25 @@ public interface IHttpActionResult
 8.Design pattern
 9.
 Abstraction and Interface
-10. Promise and absorb
+## 10. Promise and observables
+Promises deal with one asynchronous event at a time, while observables handle a sequence of asynchronous events over a period of time.
+Observables Are lazy: they're not executed until we subscribe to them using the subscribe() method.
+Promise Are not lazy: execute immediately after creation
+----------
 
+SP and function
+* 1. The function must return a value but in Stored Procedure it is optional. Even a procedure can return zero or n values.
+
+* 1. Functions can have only input parameters for it whereas Procedures can have input or output parameters.
+
+* 1. Functions can be called from Procedure whereas Procedures cannot be called from a Function.
+
+* 1. The procedure allows SELECT as well as DML(INSERT/UPDATE/DELETE) statement in it whereas Function allows only SELECT statement in it.
+* 1. Stored Procedures cannot be used in the SQL statements anywhere in the WHERE/HAVING/SELECT section whereas Function can be.
+* 1. An exception can be handled by try-catch block in a Procedure whereas try-catch block cannot be used in a Function.
+
+* 1. We can use Transactions in Procedure whereas we can't use Transactions in Function.
+----------
 ## 11.cursor and why cursor is affecting the performance
 This cursor will fetch exactly the same set of data but it does it on a row by row basis, and it takes heck of a lot longer to do so, as a matter of fact 48 seconds as opposed to 87 milliseconds, that’s 55172% slower! This is because the set-based logic for which RDBMS systems like SQL Server are optimized is completely broken and the entire query process has to be repeated for each row.
 ----
