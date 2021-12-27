@@ -14,6 +14,26 @@
 13.LAzy loading and where it si implemented and syntax (Keyword)
 14.Purpose of constructor
 15. Directives and types
+16. dependency injecton:
+
+ DI is a design pattern and with the help of this, we will develop a loosely coupled code.
+We can develop DI with different ways,
+
+Constructor Injection
+Property Injection
+Method Injection
+
+In the folder BusinessLayer, make a class- SchoolBusinessLayer.cs and one interface- ISchoolBusinessLayer.cs
+SimilarinDataAccessLayer. Make a class- SchoolDataAccessLayer.cs and one interface- ISchoolDataAccesslayer.cs.
+
+Throughout the project development, we never created any object. We communicated with one layer and another with the help of an interface.
+
+Implement this method in SchoolBusinessLayer.cs. This method gets data from DataAccessLayer.
+
+For this, in Constructor of SchoolBusinessLayer, inject ISchoolDataAccessLayer.
+
+![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/implement-dependency-injection-in-web-api/Images/ISchoolDataAccessLayer.jpg)
+
 ----------------------------------------------------------------ans----------------------------
 
 1.a singleton is a class that allows only a single instance of itself to be created 
