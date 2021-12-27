@@ -16,6 +16,8 @@
 15. Directives and types
 16. dependency injecton:
 
+
+
  DI is a design pattern and with the help of this, we will develop a loosely coupled code.
 We can develop DI with different ways,
 
@@ -33,6 +35,12 @@ Implement this method in SchoolBusinessLayer.cs. This method gets data from Data
 For this, in Constructor of SchoolBusinessLayer, inject ISchoolDataAccessLayer.
 
 ![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/implement-dependency-injection-in-web-api/Images/ISchoolDataAccessLayer.jpg)
+-----------------------------
+
+
+Factory design pattern:
+ “A factory is an object which is used for creating other objects”. 
+As per the definition of Factory Design Pattern, the Factory Design Pattern create an object without exposing the object creation logic to the client and the client refers to the newly created object using a common interface.
 
 ----------------------------------------------------------------ans----------------------------
 
