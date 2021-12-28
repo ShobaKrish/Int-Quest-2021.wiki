@@ -18,25 +18,7 @@
 
 
 
- DI is a design pattern and with the help of this, we will develop a loosely coupled code.
-We can develop DI with different ways,
-
-Constructor Injection
-Property Injection
-Method Injection
-
-In the folder BusinessLayer, make a class- SchoolBusinessLayer.cs and one interface- ISchoolBusinessLayer.cs
-SimilarinDataAccessLayer. Make a class- SchoolDataAccessLayer.cs and one interface- ISchoolDataAccesslayer.cs.
-
-Throughout the project development, we never created any object. We communicated with one layer and another with the help of an interface.
-
-Implement this method in SchoolBusinessLayer.cs. This method gets data from DataAccessLayer.
-
-For this, in Constructor of SchoolBusinessLayer, inject ISchoolDataAccessLayer.
-
-![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/implement-dependency-injection-in-web-api/Images/ISchoolDataAccessLayer.jpg)
------------------------------
-
+ 
 
 Factory design pattern:
  “A factory is an object which is used for creating other objects”. 
@@ -392,3 +374,74 @@ ROW_NUMBER() over (order by Salary desc) as RowNumber from Employee
 ![Rank ](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/rank-denserank-and-rownumber-functions-in-sql-server/Images/image003.jpg)
 
 ====================
+
+
+SOLID: 
+
+Single responsibility principle-Every software module should have only one reason to change.”
+
+To simplify the coding process, we choose 3-layer architecture to implement this project. Our application includes three layers: API, Application, Entity, and Infrastructure (a.k.a. Data Access Layer).
+![](https://media.enlabsoftware.com/wp-content/uploads/2021/09/07143401/Project-Structure-Modules-in-SOLID-principles-in-C.png)
+As you can see in the above screenshot, each layer is designed for one responsibility:
+
+API: Handle requests from clients.
+Application: Process business logic.
+Data Access Layer: 
+Entities: POCO classes, construction, and model validation.
+Infrastructure: Communicate with the database (Persistent Layer).
+ 
+
+Open/Closed Principle
+“Software entities (classes, modules, functions, etc.) should be open for extension, but closed for modification.”
+
+
+"Open for extension."
+It means that the module’s behavior can be extended. When the requirements of the application change, you can extend the module with new behaviors that adapt to those changes.
+"Closed for modification."
+The source code of such a module is inviolate when you extend the module's behavior. You shouldn't refactor and modify the existing code for the module until bugs are detected. The reason is the source code has already passed the unit testing, so changing it can affect other existing functionalities.
+
+
+Liskov Substitution Principle
+“You should be able to use any derived class instead of a parent class and have it behave in the same manner without modification.”
+
+
+This principle clearly states that when you have a parent class and a child class in your project, the child class can be a substitution of the parent class without changing the correctness of the application.
+
+Interface Segregation Principle
+“Clients should not be forced to implement interfaces they don't use. Instead of one fat interface, many small interfaces are preferred based on groups of functions, each one serving one submodule.”
+
+Dependency Inversion Principle
+It’s the last principle in SOLID and states two critical parts as follows:
+
+High-level modules should not depend on low-level modules. Both should depend on abstractions (interface).
+Abstractions should not depend upon details. Details should depend on abstractions.
+
+------------------
+
+DI is a design pattern and with the help of this, we will develop a loosely coupled code.
+We can develop DI with different ways,
+
+Constructor Injection
+Property Injection
+Method Injection
+
+In the folder BusinessLayer, make a class- SchoolBusinessLayer.cs and one interface- ISchoolBusinessLayer.cs
+SimilarinDataAccessLayer. Make a class- SchoolDataAccessLayer.cs and one interface- ISchoolDataAccesslayer.cs.
+
+Throughout the project development, we never created any object. We communicated with one layer and another with the help of an interface.
+
+Implement this method in SchoolBusinessLayer.cs. This method gets data from DataAccessLayer.
+
+For this, in Constructor of SchoolBusinessLayer, inject ISchoolDataAccessLayer.
+
+![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/implement-dependency-injection-in-web-api/Images/ISchoolDataAccessLayer.jpg)
+-----------------------------
+
+
+
+
+
+
+
+
+
