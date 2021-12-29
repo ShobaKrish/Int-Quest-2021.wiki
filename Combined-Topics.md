@@ -494,3 +494,24 @@ CTE2 as
 select cte1 
 Union 
 selet CTE2
+
+
+
+
+-----------------------------------
+
+
+## How does the Token-Based Authentication work?
+In order to understand how the token based authentication works, please have a look at the following diagram.
+https://dotnettutorials.net/wp-content/uploads/2018/11/How-does-the-Token-Based-Authentication-work.png
+
+How does the Token-Based Authentication work
+
+The Token-Based Authentication works as Follows:
+
+The user enters his credentials (i.e. the username and password) into the client (here client means the browser or mobile devices, etc).
+The client then sends these credentials (i.e. username and password) to the Authorization Server.
+Then the Authorization Server authenticates the client credentials (i.e. username and password) and generates and returns an access token. This Access Token contains enough information to identify a user and also contains the token expiry time.
+The client application then includes the Access Token in the Authorization header of the HTTP request to access the restricted resources from the Resource Server until the token is expired.
+
+https://www.c-sharpcorner.com/article/token-based-authentication-using-web-api-2-owin-and-identity/
