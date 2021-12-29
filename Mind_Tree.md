@@ -1,6 +1,6 @@
 
-1. Singleton class
-2. Iqueryable and Ienumerable diff
+## 1. Singleton class
+## 2. Iqueryable and Ienumerable diff
 ## 3.Linq left join
  using System.Collections.Generic;
 namespace LINQJoin
@@ -75,7 +75,7 @@ To use OData in ASP.Net Web API, you would need an OData package. You have to ru
 
 Install-Package Microsoft.AspNet.Odata
 
-5.Action Filter
+## 5.Action Filter
  An action filter is an attribute that you can apply to a controller action -- or an entire controller -- that modifies the way in which the action is executed
 
 Filter in WebaPI
@@ -90,23 +90,41 @@ Authorization Filter	IAuthorizationFilter	AuthorizationFilterAttribute	Used to r
 Exception Filter	IExceptionFilter	ExceptionFilterAttribute	Used to handle all unhandled exception in Web API.
 Override Filter	IOverrideFilter	-	Used to customize the behaviour of other filter for individual action method.
 
-6.CORS
+## 6.CORS
 Cors browser in WebAPI? Request from different domain throws error because of security reason Access control - Allow origin is the property of the browser that restricts the request from different domains. Using cors browser , we are allowed to pass request from different domains.
 **------------Cors ** https://www.c-sharpcorner.com/article/enable-cors-in-asp-net-webapi-2/
 We are sending 3 AJAX requests to get the response from WebService:
 same domain, other domain(domain1.com), other domain(domain2.com) with CORS enabled. 1.When the Request comes from same domain, it works perfectly. 2.When the Request comes from some other domain(domain1.com), it throws an error. It means, the browser has a property called Access-Control-Allow-Origin which restricts the requests from different domains for security purposes. So, we need to enable CORS to accomplish the request. 3.From the above discussion, we need to enable CORS in Server-to-Server requests. Request comes from the other domain, it works perfectly because CORS is enabled.
 
 ![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/enable-cors-in-asp-net-webapi-2/Images/CORS.png)
-7.Rank
+## 7.Rank
 8.Rownumber
 9. Rows to columns using Pivot
-10.Types of normalisation
-11.Union ,Unionall diff
-12.PAss data between one comp to another (Input and Output)
-13.LAzy loading and where it si implemented and syntax (Keyword)
-14.Purpose of constructor
-15. Directives and types
-16. dependency injecton:
+## 10.Types of normalisation
+ 
+
+“Database normalization is the process of restructuring a relational database in accordance with a series of so-called normal forms in order to reduce data redundancy and improve data integrity.  
+ 
+
+Database normalization
+Database Normalization is a process and it should be carried out for every database you design. The process of taking a database design, and apply a set of formal criteria and rules, is called Normal Forms.
+
+The database normalization process is further categorized into the following types:
+
+First Normal Form (1 NF)
+Second Normal Form (2 NF)
+Third Normal Form (3 NF)
+Boyce Codd Normal Form or Fourth Normal Form ( BCNF or 4 NF)
+Fifth Normal Form (5 NF)
+Sixth Normal Form (6 NF)
+
+
+## 11.Union ,Unionall diff
+## 12.PAss data between one comp to another (Input and Output)
+## 13.LAzy loading and where it si implemented and syntax (Keyword)
+## 14.Purpose of constructor
+## 15. Directives and types
+## 16. dependency injecton:
 
 
 
