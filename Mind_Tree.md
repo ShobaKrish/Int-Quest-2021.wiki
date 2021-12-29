@@ -2,6 +2,48 @@
 1. Singleton class
 2. Iqueryable and Ienumerable diff
 3.Linq left join
+ using System.Collections.Generic;
+namespace LINQJoin
+{
+    public class Employee
+    {
+        public int ID { get; set; }
+        public string Name { get; set; }
+        public int AddressId { get; set; }
+
+        public static List<Employee> GetAllEmployees()
+        {
+            return new List<Employee>()
+            {
+                new Employee { ID = 1, Name = "Preety", AddressId = 1},
+                new Employee { ID = 2, Name = "Priyanka", AddressId =2},
+                new Employee { ID = 3, Name = "Anurag", AddressId = 0},
+                new Employee { ID = 4, Name = "Pranaya", AddressId = 0},
+                new Employee { ID = 5, Name = "Hina", AddressId = 5},
+                new Employee { ID = 6, Name = "Sambit", AddressId = 6}
+            };
+        }
+    }
+
+    public class Address
+    {
+        public int ID { get; set; }
+        public string AddressLine { get; set; }
+
+        public static List<Address> GetAddress()
+        {
+            return new List<Address>()
+            {
+                new Address { ID = 1, AddressLine = "AddressLine1"},
+                new Address { ID = 2, AddressLine = "AddressLine2"},
+                new Address { ID = 5, AddressLine = "AddressLine5"},
+                new Address { ID = 6, AddressLine = "AddressLine6"},
+            };
+        }
+    }
+}
+![](https://dotnettutorials.net/wp-content/uploads/2019/06/c-users-pranaya-pictures-inner-join-using-group-j.png)
+![](https://dotnettutorials.net/wp-content/uploads/2019/06/c-users-pranaya-pictures-defaultifemplty-in-outer.png)
 4. Odata in Web api
 5.Action Filter
 6.CORS
