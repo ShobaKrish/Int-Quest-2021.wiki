@@ -541,3 +541,43 @@ Finally block will be executed irrespective of exception. So while executing the
 
 
 ## C# program to count no of lines, words,characters and paragraphs in a text file 
+
+
+## How to register an exception filter globally?
+One can register exception filter globally using following code:
+GlobalConfiguration.Configuration.Filters.Add (new MyTestCustomerStore.NotImplExceptionFilterAttribute())
+
+
+## How to handle errors in Web API?
+Web API generally provides greater flexibility in terms of handling errors. Exception handling is a technique that is used to handle run-time errors in application code. One can use HttpResponseException, HttpError, Exception filters, register exception filters, Exception handlers to handle errors. Exception filter can be used to identify unhandled exceptions on actions or controllers, exception handlers can be used to identify any type of unhandled exception application-wide, and HttpResponseException can be used when there is the possibility of an exception.
+
+What do you mean by Caching and What are its types?
+Caching is basically a technique or process of storing data somewhere or in the cache for future requests. The cache is a temporary storage area. Caching keeps all frequently or recently accessed files or data in the cache memory and accesses them from the cache itself rather than actual address of data or files. The cache interface simply improves the storage mechanism for request/response object pairs that are being cached.
+
+## Advantages of Caching:
+
+It is considered the best solution to ensure that data is served where it is needed to be served that too at a high level of efficiency which is best for both client and server.
+It delivers web objects faster to the end-user.
+It reduces load time on the website server.
+It leads to faster execution of any process.
+It decreases network costs.
+Types of Caching:
+There are basically three types of caching as given below:
+
+Page Caching
+Data Caching
+Fragment Caching
+
+
+## What is ASP.NET Web API routing?
+Routing is the most important part of ASP.NET Web API. Routing is a way how Web API matches a URI to an action. It is basically a process that decides which action and controller should be called. The controller is basically a class that handles all HTTP requests. All public methods of controllers are basically known as action methods or just actions. Whenever a Web API framework receives any type of request, it routes that request to action. 
+
+There are basically two ways to implement routing in Web API as given below:
+Convention-based routing: Web API supports convention-based routing. In this type of routing, Web API uses route templates to select which controller and action method to execute. 
+
+Attribute-based routing: Web API 2 generally supports a new type of routing known as attribute routing. As the name suggests, it uses attributes to define routes. It is the ability to add routes to the route table via attributes. 
+
+## How to unit test Web API?
+Using Web API tools like Fiddler, we can perform unit testing in Web API. Fiddler is basically a free debugging proxy for any browser that can be used to compose and execute various HTTP requests to Web API and check HTTP response. It is simply used for testing restful web services. It allows one to inspect and check both incoming and outgoing data to monitor and modify requests and responses before the browser receives them.  Below is given some setting that is needed to be done fiddler:
+
+Fiddler – Compose Tab -> Enter Request Headers -> Enter Request Body and then execute.
