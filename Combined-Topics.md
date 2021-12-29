@@ -537,3 +537,7 @@ We can create a default constructor.
 
 Answer
 Finally block will be executed irrespective of exception. So while executing the code in try block when exception is occurred, control is returned to catch block and at last finally block will be executed. So closing connection to database / releasing the file handlers can be kept in finally block.
+
+
+
+## C# program to count no of lines, words,characters and paragraphs in a text file 
