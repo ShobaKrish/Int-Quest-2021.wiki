@@ -44,6 +44,30 @@ namespace LINQJoin
 }
 ![](https://dotnettutorials.net/wp-content/uploads/2019/06/c-users-pranaya-pictures-inner-join-using-group-j.png)
 ![](https://dotnettutorials.net/wp-content/uploads/2019/06/c-users-pranaya-pictures-defaultifemplty-in-outer.png)
+using System.Linq;
+using System;
+namespace LINQJoin
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            var QSOuterJoin = from emp in Employee.GetAllEmployees()
+                              join add in Address.GetAddress()
+                              on emp.AddressId equals add.ID                               
+                              into EmployeeAddressGroup
+                              from address in EmployeeAddressGroup.DefaultIfEmpty()
+                              select new {emp, address };
+            
+            foreach (var item in QSOuterJoin)
+            {
+                Console.WriteLine($"Name : {item.emp.Name}, Address : {item.address?.AddressLine} ");
+            }
+
+            Console.ReadLine();
+        }
+    }
+}
 4. Odata in Web api
 5.Action Filter
 6.CORS
