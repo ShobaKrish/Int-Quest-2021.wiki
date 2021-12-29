@@ -518,6 +518,16 @@ ROW_NUMBER() over (order by Salary desc) as RowNumber from Employee
 
 ![Rank ](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/rank-denserank-and-rownumber-functions-in-sql-server/Images/image003.jpg)
 
+
+
+NTILE(N)
+
+It divides the number of rows as per specified partition and assigns unique value in the partition.
+SELECT *, 
+       NTILE(2) OVER(
+       ORDER BY Marks DESC) Rank
+FROM ExamResult
+ORDER BY rank;![](https://www.sqlshack.com/wp-content/uploads/2019/07/ntilen-sql-rank-function.png)
 ====================
 
 
