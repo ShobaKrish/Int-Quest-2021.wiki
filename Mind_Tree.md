@@ -1,6 +1,115 @@
 
 ## 1. Singleton class
+
+
+1.a singleton is a class that allows only a single instance of itself to be created 
+
+**The following are the common characteristics of a singleton pattern.**
+Private and parameterless single constructor
+Sealed class.
+Static variable to hold a reference to the single created instance
+A public and static way of getting the reference to the created instance.
+
+### Advantages of Singleton Design Pattern
+ 
+Singleton pattern can implement interfaces.
+Can be lazy-loaded and has Static Initialization.
+It helps to hide dependencies.
+It provides a single point of access to a particular instance, so it is easy to maintain.
+
+### static and singleton class diff
+1.Singleton class
+
+a class has only one instance in the program that provides a global point of access to it. In other words, a singleton is a class that allows only a single instance of itself to be created and usually gives simple access to that instance.
+ 
+
+2.The following are the common characteristics of a singleton pattern.
+Private and parameterless single constructor
+Sealed class.
+Static variable to hold a reference to the single created instance
+A public and static way of getting the reference to the created instance.
+
+
+
+Static vs sealed vs singletonpattern 
+1.Static is a sealed class (cannot be inherited)
+2. Sealed class cannot be inherited
+3.Singleton pattern is a sealed class
+
+Singleton Class instance can be passed as a parameter to another method whereas static class cannot
+
+ a static class can’t be instantiated.Means you can't create instance of          any static class
+you cannot use the new keyword to make a variable of that class type.
+you access the static class members by using class name.
+.Static is a sealed class (cannot be inherited)
+Static class also cannot inherit from other classes
+
+
+Sealed class can be instantiated.
+It can inherit from other classes.
+It cannot be inherited.
+
+
+
+
+When you use static class:
+A static class can be used as a convenient container for sets of methods that just operate on input parameters and do not have to get or set any internal instance fields. For example, in the .NET Class Library, the static System.Math class contains methods that perform mathematical operations, without any requirement to store or retrieve data that is unique to a particular instance of the Math class. That is, you apply the members of the class by specifying the class name and the method name, as shown in the following example.
+
+C#
+
+Copy
+double dub = -3.14;  
+Console.WriteLine(Math.Abs(dub));  
+Console.WriteLine(Math.Floor(dub));  
+Console.WriteLine(Math.Round(Math.Abs(dub)));  
+  
+// Output:  
+// 3.14  
+// -4  
+// 3  
+--------------------------------------------------
+
 ## 2. Iqueryable and Ienumerable diff
+2.
+## IEnumerable
+* IEnumerable exists in the System.Collections namespace.
+ 
+* IEnumerable is suitable for querying data from in-memory collections like List, Array and so on.
+ 
+* While querying data from the database, IEnumerable executes "select query" on the server-side, loads data in-memory on the client-side and then filters the data.
+
+* IEnumerable is beneficial for LINQ to Object and LINQ to XML queries.
+
+### IEnumerable Example
+ MyDataContext dc = new MyDataContext ();
+IEnumerable<Employee> list = dc.Employees.Where(p => p.Name.StartsWith("S"));
+list = list.Take<Employee>(10);
+ 
+### Generated SQL statements of the above query will be :
+ SELECT [t0].[EmpID], [t0].[EmpName], [t0].[Salary] FROM [Employee] AS [t0]
+WHERE [t0].[EmpName] LIKE @p0
+## Notice that in this query "top 10" is missing since IEnumerable filters records on the client side
+
+
+### IQueryable
+
+1.IQueryable exists in the System.Linq Namespace.
+2.IQueryable is suitable for querying data from out-memory (like remote database, service) collections.
+ 3.While querying data from a database, IQueryable executes a "select query" on server-side with all filters.
+4.IQueryable is beneficial for LINQ to SQL queries.
+
+### IQueryable Example
+ MyDataContext dc = new MyDataContext ();
+IQueryable<Employee> list = dc.Employees.Where(p => p.Name.StartsWith("S"));
+list = list.Take<Employee>(10); 
+### Generated SQL statements of the above query will be :
+ SELECT TOP 10 [t0].[EmpID], [t0].[EmpName], [t0].[Salary] FROM [Employee] AS [t0]
+WHERE [t0].[EmpName] LIKE @p0
+### Notice that in this query "top 10" is exist since IQueryable executes a query in SQL server with all filters.
+
+-------------
+
+
 ## 3.Linq left join
  using System.Collections.Generic;
 namespace LINQJoin
@@ -97,9 +206,35 @@ We are sending 3 AJAX requests to get the response from WebService:
 same domain, other domain(domain1.com), other domain(domain2.com) with CORS enabled. 1.When the Request comes from same domain, it works perfectly. 2.When the Request comes from some other domain(domain1.com), it throws an error. It means, the browser has a property called Access-Control-Allow-Origin which restricts the requests from different domains for security purposes. So, we need to enable CORS to accomplish the request. 3.From the above discussion, we need to enable CORS in Server-to-Server requests. Request comes from the other domain, it works perfectly because CORS is enabled.
 
 ![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/enable-cors-in-asp-net-webapi-2/Images/CORS.png)
+
+
 ## 7.Rank
-8.Rownumber
-9. Rows to columns using Pivot
+## 8.Rownumber
+================
+## Rank (Second highest salary)
+
+select EMPID, Name,Salary,  
+RANK() over (order by Salary desc) as _Rank,  
+DENSE_RANK () over (order by Salary desc) as DenseRank ,  
+ROW_NUMBER() over (order by Salary desc) as RowNumber from Employee
+
+![Rank ](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/rank-denserank-and-rownumber-functions-in-sql-server/Images/image003.jpg)
+
+
+
+NTILE(N)
+
+It divides the number of rows as per specified partition and assigns unique value in the partition.
+SELECT *, 
+       NTILE(2) OVER(
+       ORDER BY Marks DESC) Rank
+FROM ExamResult
+ORDER BY rank;![](https://www.sqlshack.com/wp-content/uploads/2019/07/ntilen-sql-rank-function.png)
+====================
+
+
+
+## 9. Rows to columns using Pivot
 ## 10.Types of normalisation
  
 
@@ -123,6 +258,9 @@ Sixth Normal Form (6 NF)
 ## 12.PAss data between one comp to another (Input and Output)
 ## 13.LAzy loading and where it si implemented and syntax (Keyword)
 ## 14.Purpose of constructor
+The main use of constructors is to initialize the private fields of the class while creating an instance for the class. When you have not created a constructor in the class, the compiler will automatically create a default constructor of the class
+
+
 ## 15. Directives and types
 ## 16. dependency injecton:
 
@@ -135,116 +273,6 @@ Factory design pattern:
 As per the definition of Factory Design Pattern, the Factory Design Pattern create an object without exposing the object creation logic to the client and the client refers to the newly created object using a common interface.
 
 ----------------------------------------------------------------ans----------------------------
-
-1.a singleton is a class that allows only a single instance of itself to be created 
-
-**The following are the common characteristics of a singleton pattern.**
-Private and parameterless single constructor
-Sealed class.
-Static variable to hold a reference to the single created instance
-A public and static way of getting the reference to the created instance.
-
-### Advantages of Singleton Design Pattern
- 
-Singleton pattern can implement interfaces.
-Can be lazy-loaded and has Static Initialization.
-It helps to hide dependencies.
-It provides a single point of access to a particular instance, so it is easy to maintain.
-
-### static and singleton class diff
-1.Singleton class
-
-a class has only one instance in the program that provides a global point of access to it. In other words, a singleton is a class that allows only a single instance of itself to be created and usually gives simple access to that instance.
- 
-
-2.The following are the common characteristics of a singleton pattern.
-Private and parameterless single constructor
-Sealed class.
-Static variable to hold a reference to the single created instance
-A public and static way of getting the reference to the created instance.
-
-
-
-Static vs sealed vs singletonpattern 
-1.Static is a sealed class (cannot be inherited)
-2. Sealed class cannot be inherited
-3.Singleton pattern is a sealed class
-
-Singleton Class instance can be passed as a parameter to another method whereas static class cannot
-
- a static class can’t be instantiated.Means you can't create instance of          any static class
-you cannot use the new keyword to make a variable of that class type.
-you access the static class members by using class name.
-.Static is a sealed class (cannot be inherited)
-Static class also cannot inherit from other classes
-
-
-Sealed class can be instantiated.
-It can inherit from other classes.
-It cannot be inherited.
-
-
-
-
-When you use static class:
-A static class can be used as a convenient container for sets of methods that just operate on input parameters and do not have to get or set any internal instance fields. For example, in the .NET Class Library, the static System.Math class contains methods that perform mathematical operations, without any requirement to store or retrieve data that is unique to a particular instance of the Math class. That is, you apply the members of the class by specifying the class name and the method name, as shown in the following example.
-
-C#
-
-Copy
-double dub = -3.14;  
-Console.WriteLine(Math.Abs(dub));  
-Console.WriteLine(Math.Floor(dub));  
-Console.WriteLine(Math.Round(Math.Abs(dub)));  
-  
-// Output:  
-// 3.14  
-// -4  
-// 3  
-
-
-
-
-
-
-2.
-## IEnumerable
-* IEnumerable exists in the System.Collections namespace.
- 
-* IEnumerable is suitable for querying data from in-memory collections like List, Array and so on.
- 
-* While querying data from the database, IEnumerable executes "select query" on the server-side, loads data in-memory on the client-side and then filters the data.
-
-* IEnumerable is beneficial for LINQ to Object and LINQ to XML queries.
-
-### IEnumerable Example
- MyDataContext dc = new MyDataContext ();
-IEnumerable<Employee> list = dc.Employees.Where(p => p.Name.StartsWith("S"));
-list = list.Take<Employee>(10);
- 
-### Generated SQL statements of the above query will be :
- SELECT [t0].[EmpID], [t0].[EmpName], [t0].[Salary] FROM [Employee] AS [t0]
-WHERE [t0].[EmpName] LIKE @p0
-## Notice that in this query "top 10" is missing since IEnumerable filters records on the client side
-
-
-### IQueryable
-
-1.IQueryable exists in the System.Linq Namespace.
-2.IQueryable is suitable for querying data from out-memory (like remote database, service) collections.
- 3.While querying data from a database, IQueryable executes a "select query" on server-side with all filters.
-4.IQueryable is beneficial for LINQ to SQL queries.
-
-### IQueryable Example
- MyDataContext dc = new MyDataContext ();
-IQueryable<Employee> list = dc.Employees.Where(p => p.Name.StartsWith("S"));
-list = list.Take<Employee>(10); 
-### Generated SQL statements of the above query will be :
- SELECT TOP 10 [t0].[EmpID], [t0].[EmpName], [t0].[Salary] FROM [Employee] AS [t0]
-WHERE [t0].[EmpName] LIKE @p0
-### Notice that in this query "top 10" is exist since IQueryable executes a query in SQL server with all filters.
-
--------------
 
 ## SOLID principles are the design principles that enable us to manage most of the software design problems.
 pROVIDE US THE WAY TO MOVE FROM TIGHTLY COUPLED TO LOOSELY COUPLED
@@ -525,29 +553,6 @@ Public Student(ILogWriter writer)
         writer.Write(message);  
     }  
 }  
-
-================
-## Rank (Second highest salary)
-
-select EMPID, Name,Salary,  
-RANK() over (order by Salary desc) as _Rank,  
-DENSE_RANK () over (order by Salary desc) as DenseRank ,  
-ROW_NUMBER() over (order by Salary desc) as RowNumber from Employee
-
-![Rank ](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/rank-denserank-and-rownumber-functions-in-sql-server/Images/image003.jpg)
-
-
-
-NTILE(N)
-
-It divides the number of rows as per specified partition and assigns unique value in the partition.
-SELECT *, 
-       NTILE(2) OVER(
-       ORDER BY Marks DESC) Rank
-FROM ExamResult
-ORDER BY rank;![](https://www.sqlshack.com/wp-content/uploads/2019/07/ntilen-sql-rank-function.png)
-====================
-
 
 SOLID: 
 
