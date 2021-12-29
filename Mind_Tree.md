@@ -1,7 +1,7 @@
 
 1. Singleton class
 2. Iqueryable and Ienumerable diff
-3.Linq left join
+## 3.Linq left join
  using System.Collections.Generic;
 namespace LINQJoin
 {
@@ -68,9 +68,35 @@ namespace LINQJoin
         }
     }
 }
-4. Odata in Web api
+## 4. Odata in Web api 
+Explain oData with ASP.Net Web API. A: OData is the acronym for Open Data Protocol. It is a Rest-based data access protocol. OData provides a way to manipulate data by making use of CRUD operation. ASP.Net Web API supports OData V3 and V4.
+
+To use OData in ASP.Net Web API, you would need an OData package. You have to run the below command in the Package Manager Console.
+
+Install-Package Microsoft.AspNet.Odata
+
 5.Action Filter
+ An action filter is an attribute that you can apply to a controller action -- or an entire controller -- that modifies the way in which the action is executed
+
+Filter in WebaPI
+
+Filters are actually attributes that can be applied on the Web API controller or one or more action methods
+
+Filter Type	Interface	Class	Description
+Simple Filter	IFilter	-	Defines the methods that are used in a filter
+Action Filter	IActionFilter	ActionFilterAttribute	Used to add extra logic before or after action methods execute.
+Authentication Filter	IAuthenticationFilter	-	Used to force users or clients to be authenticated before action methods execute.
+Authorization Filter	IAuthorizationFilter	AuthorizationFilterAttribute	Used to restrict access to action methods to specific users or groups.
+Exception Filter	IExceptionFilter	ExceptionFilterAttribute	Used to handle all unhandled exception in Web API.
+Override Filter	IOverrideFilter	-	Used to customize the behaviour of other filter for individual action method.
+
 6.CORS
+Cors browser in WebAPI? Request from different domain throws error because of security reason Access control - Allow origin is the property of the browser that restricts the request from different domains. Using cors browser , we are allowed to pass request from different domains.
+**------------Cors ** https://www.c-sharpcorner.com/article/enable-cors-in-asp-net-webapi-2/
+We are sending 3 AJAX requests to get the response from WebService:
+same domain, other domain(domain1.com), other domain(domain2.com) with CORS enabled. 1.When the Request comes from same domain, it works perfectly. 2.When the Request comes from some other domain(domain1.com), it throws an error. It means, the browser has a property called Access-Control-Allow-Origin which restricts the requests from different domains for security purposes. So, we need to enable CORS to accomplish the request. 3.From the above discussion, we need to enable CORS in Server-to-Server requests. Request comes from the other domain, it works perfectly because CORS is enabled.
+
+![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/enable-cors-in-asp-net-webapi-2/Images/CORS.png)
 7.Rank
 8.Rownumber
 9. Rows to columns using Pivot
