@@ -516,3 +516,19 @@ Then the Authorization Server authenticates the client credentials (i.e. usernam
 The client application then includes the Access Token in the Authorization header of the HTTP request to access the restricted resources from the Resource Server until the token is expired.
 
 https://www.c-sharpcorner.com/article/token-based-authentication-using-web-api-2-owin-and-identity/
+
+
+## Struct vs Class
+Struct
+
+The struct is value type in C# and it inherits from System.Value Type.
+Struct is usually used for smaller amounts of data.
+Struct can't be inherited to other type.
+A structure can't be abstract.
+Class
+
+The class is reference type in C# and it inherits from the System.Object Type.
+Classes are usually used for large amounts of data.
+Classes can be inherited to other class.
+A class can be abstract type.
+We can create a default constructor.
