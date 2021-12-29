@@ -264,6 +264,25 @@ The main use of constructors is to initialize the private fields of the class wh
 ## 15. Directives and types
 ## 16. dependency injecton:
 
+DI is a design pattern and with the help of this, we will develop a loosely coupled code.
+We can develop DI with different ways,
+
+Constructor Injection
+Property Injection
+Method Injection
+
+In the folder BusinessLayer, make a class- SchoolBusinessLayer.cs and one interface- ISchoolBusinessLayer.cs
+SimilarinDataAccessLayer. Make a class- SchoolDataAccessLayer.cs and one interface- ISchoolDataAccesslayer.cs.
+
+Throughout the project development, we never created any object. We communicated with one layer and another with the help of an interface.
+
+Implement this method in SchoolBusinessLayer.cs. This method gets data from DataAccessLayer.
+
+For this, in Constructor of SchoolBusinessLayer, inject ISchoolDataAccessLayer.
+
+![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/implement-dependency-injection-in-web-api/Images/ISchoolDataAccessLayer.jpg)
+-----------------------------
+
 
 
  
@@ -595,25 +614,6 @@ High-level modules should not depend on low-level modules. Both should depend on
 Abstractions should not depend upon details. Details should depend on abstractions.
 
 ------------------
-
-DI is a design pattern and with the help of this, we will develop a loosely coupled code.
-We can develop DI with different ways,
-
-Constructor Injection
-Property Injection
-Method Injection
-
-In the folder BusinessLayer, make a class- SchoolBusinessLayer.cs and one interface- ISchoolBusinessLayer.cs
-SimilarinDataAccessLayer. Make a class- SchoolDataAccessLayer.cs and one interface- ISchoolDataAccesslayer.cs.
-
-Throughout the project development, we never created any object. We communicated with one layer and another with the help of an interface.
-
-Implement this method in SchoolBusinessLayer.cs. This method gets data from DataAccessLayer.
-
-For this, in Constructor of SchoolBusinessLayer, inject ISchoolDataAccessLayer.
-
-![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/implement-dependency-injection-in-web-api/Images/ISchoolDataAccessLayer.jpg)
------------------------------
 
 
 
