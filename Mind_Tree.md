@@ -42,6 +42,59 @@ It helps to hide dependencies.
 It provides a single point of access to a particular instance, so it is easy to maintain.
 
 ### static and singleton class diff
+1.Singleton class
+
+a class has only one instance in the program that provides a global point of access to it. In other words, a singleton is a class that allows only a single instance of itself to be created and usually gives simple access to that instance.
+ 
+
+2.The following are the common characteristics of a singleton pattern.
+Private and parameterless single constructor
+Sealed class.
+Static variable to hold a reference to the single created instance
+A public and static way of getting the reference to the created instance.
+
+
+
+Static vs sealed vs singletonpattern 
+1.Static is a sealed class (cannot be inherited)
+2. Sealed class cannot be inherited
+3.Singleton pattern is a sealed class
+
+Singleton Class instance can be passed as a parameter to another method whereas static class cannot
+
+ a static class can’t be instantiated.Means you can't create instance of          any static class
+you cannot use the new keyword to make a variable of that class type.
+you access the static class members by using class name.
+.Static is a sealed class (cannot be inherited)
+Static class also cannot inherit from other classes
+
+
+Sealed class can be instantiated.
+It can inherit from other classes.
+It cannot be inherited.
+
+
+
+
+When you use static class:
+A static class can be used as a convenient container for sets of methods that just operate on input parameters and do not have to get or set any internal instance fields. For example, in the .NET Class Library, the static System.Math class contains methods that perform mathematical operations, without any requirement to store or retrieve data that is unique to a particular instance of the Math class. That is, you apply the members of the class by specifying the class name and the method name, as shown in the following example.
+
+C#
+
+Copy
+double dub = -3.14;  
+Console.WriteLine(Math.Abs(dub));  
+Console.WriteLine(Math.Floor(dub));  
+Console.WriteLine(Math.Round(Math.Abs(dub)));  
+  
+// Output:  
+// 3.14  
+// -4  
+// 3  
+
+
+
+
 
 
 2.
