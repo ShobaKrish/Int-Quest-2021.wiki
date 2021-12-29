@@ -1,4 +1,4 @@
-What is new in ASP.Net Web API 2.0?
+## What is new in ASP.Net Web API 2.0?
 A: The features introduced in ASP.NET Web API framework v2.0 are:
 
 Attribute Routing
@@ -9,13 +9,13 @@ IHttpActionResult
 Web API Odata
 
 
-How do we make sure that Web API returns data in JSON format only?
+## How do we make sure that Web API returns data in JSON format only?
 A: To ensure that web API returns data in JSON format only, open “WebApiConfig.cs” file as well as add the below line:
 
 config.Formatters.JsonFormatter.SupportedMediaTypes.Add(new MediaTypeHeaderValue(“application/json”))
 
 
-Explain oData with ASP.Net Web API. 
+## Explain oData with ASP.Net Web API. 
 A: OData is the acronym for Open Data Protocol. It is a Rest-based data access protocol. OData provides a way to manipulate data by making use of CRUD operation. ASP.Net Web API supports OData V3 and V4.
 
 To use OData in ASP.Net Web API, you would need an OData package. You have to run the below command in the Package Manager Console.
@@ -23,31 +23,32 @@ To use OData in ASP.Net Web API, you would need an OData package. You have to ru
 Install-Package Microsoft.AspNet.Odata
 
 
-What are the advantages of using ASP.Net Web API?
+## What are the advantages of using ASP.Net Web API?
 A: The advantages of using ASP.Net Web API are mentioned below:
 
 It completes support for routing
-Is works as HTTP using standard HTTP verbs such as GET, DELETE, POST, PUT, to name a few, for all CRUD operations
++6Is works as HTTP using standard HTTP verbs such as GET, DELETE, POST, PUT, to name a few, for all CRUD operations
 It can be hosted in IIS as well as self-host outside of IIS
 It supports OData
 It supports validation and model binding
 The response is generated in XML or JSON format by using MediaTypeFormatter
 
 
-What are Media type formatters in Web API?
+## What are Media type formatters in Web API?
 A: The Media type formatter in Web API include:
 
 MediaTypeFormatter – It is the base class that helps to handle serializing and deserializing strongly-typed objects.
 BefferedMediaTypeFormatter – It signifies a helper class to allow asynchronous formatter on top of the asynchronous formatter infrastructure.
 
-What is model binding in web API?
+## What is model binding in web API?
  
 Model Binding is the most powerful mechanism in Web API 2. It enables the response to receive data as per requester choice. i.e. it may be from the URL either form of Query String or Route data OR even from Request Body. It's just the requester has to decorate the action method with [FromUri] and [FromBody] as desired
 
 
-10. Can we use Web API with traditional ASP.Net Forms?
+## 10. Can we use Web API with traditional ASP.Net Forms?
 A: Web API can easily be used with ASP.Net Forms. You can add Web API Controller and route in Application Start method in Global.asax file.
-150.
+
+## 150.Web aPI filter
 Filter Type	Interface	Class	Description
 Simple Filter	IFilter	-	Defines the methods that are used in a filter
 Action Filter	IActionFilter	ActionFilterAttribute	Used to add extra logic before or after action methods execute.
@@ -57,7 +58,7 @@ Exception Filter	IExceptionFilter	ExceptionFilterAttribute	Used to handle all un
 Override Filter	IOverrideFilter	-	Used to customize the behaviour of other filter for individual action method.
 
 
-Advantages of using the IHttpActionResult:
+## Advantages of using the IHttpActionResult:
 
 It simplifies unit testing of controllers.
 It moves the common logic for creating HTTP responses into separate classes.
@@ -68,7 +69,7 @@ IHttpActionResult contains a single method, ExecuteAsync, which asynchronously c
 
 There are two major cases for handling exceptions, the case where we are able to send an error response and the case where all we can do is log the exception. An example for the latter case is when an exception is thrown in the middle of streaming response content; in that case it is too late to send a new response message since the status code, headers, and partial content have already gone across the wire, so we simply abort the connection. Even though the exception can't be handled to produce a new response message, we still support logging the exception. In cases where we can detect an error, we can return an appropriate error response as shown in the following:
 
-C#
+## C# Example for IHttpActionResult
 
 Copy
 public IHttpActionResult GetProduct(int id)
@@ -82,7 +83,7 @@ public IHttpActionResult GetProduct(int id)
 }
 
 
-When to Use Put and When Patch?
+## When to Use Put and When Patch?
 Let's start with both a simple and a slightly simple statement.
 
 When a client needs to replace an existing Resource entirely, they can use PUT. When they're doing a partial update, they can use HTTP PATCH.
@@ -93,7 +94,7 @@ Another important aspect to consider here is idempotence. PUT is idempotent; PAT
 
 
 
-HHTPPUT and HHTTP POST
+## HHTPPUT and HHTTP POST
 
 
 PUT- Create/Update new source; idempotent
@@ -105,7 +106,7 @@ non-Idem potenet - The value keeps changing Eg x=x++ ; If req url and response u
 
 -------Webapi---------------
 1.
-What is webapi?
+## What is webapi?
 
 The ASP.NET Web API is an extensible framework for building HTTP based services(RESTful services) that can be accessed in different applications on different platforms such as web, windows, mobile etc.
 It supports http protocol.
@@ -114,10 +115,10 @@ It sends data as  a response(JSON/XML/Other format)
 ASP.NET Web API is a framework that helps you to build services by making it easy to reach a wide range of clients including browsers, mobiles, tablets, etc.
 Web API receives requests from different types of client devices like mobile, laptop, etc, and then sends those requests to the webserver to process those requests and returns the desired output to the client.
 
-2. Which protocols are supported by webApi and Wcf?
+## 2. Which protocols are supported by webApi and Wcf?
 WCF supports HTTP, UDP, and custom transport protocol whereas Web API supports only HTTP protocol.
 
-3.diff between httpput nd httppost?
+## 3.diff between httpput nd httppost?
 HTTPGet method creates a query string of the name-value pair whereas HTTPPost method passes the name and value pairs in the body of the HTTP request.
 HTTPGet method is default whereas you need to specify HTTPPost attribute if you are posting data using HTTPPost method.
 
@@ -138,7 +139,7 @@ CLient generated ID - PUT
 HTTPPUT- Full updates
 HTTPPATCH- Customised updates
 
-4. What did create method will return in case of web api. 
+## 4. What did create method will return in case of web api. 
 HTTPStatus code:
 OK: 200(Success)
 Created: 201(Successful creation of data)
@@ -148,13 +149,13 @@ NotFound: 404(This will come if the Data Not Found.)
 InternalServerError: 500
  
 
-5.Action Method Return Type
+## 5.Action Method Return Type
 Void- 204 "No Content" status code as a response when you send HTTP DELETE request 
 Primitive type or Complex type
 HttpResponseMessage-Convert directly to an HTTP response message.
 IHttpActionResult - Call ExecuteAsync to create an HttpResponseMessage, then convert to an HTTP response message.
 
-6.Web API Filter attribute
+## 6.Web API Filter attribute
 
 
 Filter Type	Interface	Class	Description
@@ -165,7 +166,7 @@ Authorization Filter	IAuthorizationFilter	AuthorizationFilterAttribute	Used to r
 Exception Filter	IExceptionFilter	ExceptionFilterAttribute	Used to handle all unhandled exception in Web API.
 Override Filter	IOverrideFilter	-	Used to customize the behaviour of other filter for individual action method.
 
-7. There are 4 common methods of Web API Authentication:
+## 7. There are 4 common methods of Web API Authentication:
 HTTP Authentication Schemes (Basic & Bearer)
 API Keys
 OAuth (2.0)
@@ -174,9 +175,9 @@ OpenID Connect
  
 8.WEB API create function error message type in case of parameter casting error and database layer error
  
------------------------------C#-yield
+-----------------------------## C#-yield
 
-What is Thread? 
+## What is Thread? 
 A thread is defined as the execution path of a program. Threads are lightweight processes. 
 When a C# program starts execution, the main thread is automatically created. The threads created using the Thread class are called the child threads of the main thread. 
 The Abort() method is used for destroying threads.
@@ -235,7 +236,7 @@ group by P.Id
 Order by sum(Quantity) desc
 
 
-2.	SQL groupby and partition by:
+2.	## SQL groupby and partition by:
 A group by normally reduces the number of rows returned by rolling them up and calculating averages or sums for each row. partition by does not affect the number of rows returned, but it changes how a window function's result is calculated.
 
 
@@ -283,26 +284,26 @@ Austin  stella 200
 
 
 
-1.---------------How you do Unit testing in last project?
+1.---------------## How you do Unit testing in last project?
 
 Positive and negative scearios. 
 Changes that I made that doesnt affects the existing functionality.
 
 Search page functionality that fetches list of records same as before 
 
-2.---------------How to deal with issues which are reproducible at QA but not on Dev.?
+2.---------------## How to deal with issues which are reproducible at QA but not on Dev.?
 - Database pointed to QA and Dev are same
 - any recent deployment in QA causes the issue
 - Check for timeline from when the issue has been reporoduced in QA
 
-3---------------What questions you would ask the product owner during the grooming session. 
+3---------------## What questions you would ask the product owner during the grooming session. 
 About user experience on recently moved tickets/ recently deployed items
 If there is any performance issues 
 Functionality enhancement can be done for better user experience
 Are there security aspects we need to take into account?
 Where do we see dependencies with other user stories or teams?
 
-4.-------------How you were working in agile and grooming sessions takes place. 
+4.-------------## How you were working in agile and grooming sessions takes place. 
 1.Scrum master , Business analyst, alongwith the team 
 
 2.If it any critical incident happened for the day , that will be discussed at first 
@@ -338,7 +339,7 @@ Estimates:
 Import estimates by  body shop for trand n fleet nd insurance
 **************************************
 
-1.	c# yield
+1.	## c# yield
 
  https://www.youtube.com/watch?v=4fju3xcm21M
 control moves from caller to source and source back to caller to and fro.
@@ -413,7 +414,7 @@ Task is an object that represents some work that should be done.
 The Task can tell you if the work is completed and if the operation returns a result, the Task gives you the result.
 __________________________________
 
-3.c#- Linq anonymous object
+3.## c#- Linq anonymous object
 
 Linq is a uniforming programming model for any kind of data access.
 It enables you to query and manipulate data independently of datasources.
@@ -477,7 +478,7 @@ public static char FirstNonRepeatedCharInString (string str)
       return ' ';  
    }  
 
-3. CTE:
+## 3. CTE:
 
 WITH myCTE as
 (
