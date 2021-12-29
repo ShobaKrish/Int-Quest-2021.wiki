@@ -1,4 +1,52 @@
+What is new in ASP.Net Web API 2.0?
+A: The features introduced in ASP.NET Web API framework v2.0 are:
 
+Attribute Routing
+External Authentication
+CORS (Cross-Origin Resource Sharing)
+OWIN (Open Web Interface for .NET) Self Hosting
+IHttpActionResult
+Web API Odata
+
+
+How do we make sure that Web API returns data in JSON format only?
+A: To ensure that web API returns data in JSON format only, open “WebApiConfig.cs” file as well as add the below line:
+
+config.Formatters.JsonFormatter.SupportedMediaTypes.Add(new MediaTypeHeaderValue(“application/json”))
+
+
+Explain oData with ASP.Net Web API. 
+A: OData is the acronym for Open Data Protocol. It is a Rest-based data access protocol. OData provides a way to manipulate data by making use of CRUD operation. ASP.Net Web API supports OData V3 and V4.
+
+To use OData in ASP.Net Web API, you would need an OData package. You have to run the below command in the Package Manager Console.
+
+Install-Package Microsoft.AspNet.Odata
+
+
+What are the advantages of using ASP.Net Web API?
+A: The advantages of using ASP.Net Web API are mentioned below:
+
+It completes support for routing
+Is works as HTTP using standard HTTP verbs such as GET, DELETE, POST, PUT, to name a few, for all CRUD operations
+It can be hosted in IIS as well as self-host outside of IIS
+It supports OData
+It supports validation and model binding
+The response is generated in XML or JSON format by using MediaTypeFormatter
+
+
+What are Media type formatters in Web API?
+A: The Media type formatter in Web API include:
+
+MediaTypeFormatter – It is the base class that helps to handle serializing and deserializing strongly-typed objects.
+BefferedMediaTypeFormatter – It signifies a helper class to allow asynchronous formatter on top of the asynchronous formatter infrastructure.
+
+What is model binding in web API?
+ 
+Model Binding is the most powerful mechanism in Web API 2. It enables the response to receive data as per requester choice. i.e. it may be from the URL either form of Query String or Route data OR even from Request Body. It's just the requester has to decorate the action method with [FromUri] and [FromBody] as desired
+
+
+10. Can we use Web API with traditional ASP.Net Forms?
+A: Web API can easily be used with ASP.Net Forms. You can add Web API Controller and route in Application Start method in Global.asax file.
 150.
 Filter Type	Interface	Class	Description
 Simple Filter	IFilter	-	Defines the methods that are used in a filter
