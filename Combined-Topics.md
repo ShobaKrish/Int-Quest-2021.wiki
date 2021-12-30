@@ -630,3 +630,41 @@ Angular's two-way binding syntax is a combination of square brackets and parenth
 src/app/app.component.html
 content_copy
 <app-sizer [(size)]="fontSizePx"></app-sizer>
+
+
+## Program to count no of line in a text file:
+
+Using File.ReadAllLines
+A very simple way to obtain a line count for a text file is using the ReadAllLines method. This method reads an entire text file into an array of strings. Each string represents a single line of text, so reading the Length property of the array returns the total line count. Although simple, you should use this with care as loading very large files will use a lot of memory unnecessarily. It is also possible that there will not be enough memory available to load the entire text, causing an exception to be thrown.
+
+int count = File.ReadAllLines(@"c:\Test\TextFile.txt").Length;
+
+
+## Program to count no of words in a text file:
+using System;  
+                      
+public class CountWordFile  
+{      
+    public static void Main()  
+    {  
+        String line;  
+        int count = 0;  
+          
+        //Opens a file in read mode  
+        System.IO.StreamReader file = new System.IO.StreamReader(@"data.txt");    
+              
+        //Gets each line till end of file is reached  
+        while((line = file.ReadLine()) != null){  
+            //Splits each line into words  
+            String[] words= line.Split(' ');  
+            //Counts each word  
+            count = count + words.Length;  
+        }  
+          
+        Console.WriteLine("Number of words present in given file: " + count);  
+        file.Close();  
+    }  
+}  
+Output:
+
+Number of words present in given file: 63
