@@ -587,3 +587,37 @@ Fiddler – Compose Tab -> Enter Request Headers -> Enter Request Body and then 
 In method overriding, when base class reference variable pointing to the object of the derived class, then it will call the overridden method in the derived class. In the method hiding, when base class reference variable pointing to the object of the derived class, then it will call the hidden method in the base class.
 
 ## In Call by value, a copy of the variable is passed whereas in Call by reference, a variable itself is passed
+
+
+Program to remove particular index position 
+public string Remove(int StartIndex)  
+or
+public string Remove(int StartIndex, int count)
+
+
+
+// C# program to illustrate the
+// public string Remove(int StartIndex, int count)
+using System;
+
+class Geeks {
+
+	// Main Method
+	public static void Main()
+	{
+
+		// original string
+		String str = "GeeksForGeeks";
+
+		Console.WriteLine("Given String : " + str);
+
+		// delete the string from index 2 to length 4
+		Console.WriteLine("New String1 : " + str.Remove(2, 4));
+
+		// delete the string from index 5 to length 3
+		Console.WriteLine("New String2 : " + str.Remove(5, 3));
+	}
+}
+Given String : GeeksForGeeks
+New String1 : GeorGeeks
+New String2 : GeeksGeeks
