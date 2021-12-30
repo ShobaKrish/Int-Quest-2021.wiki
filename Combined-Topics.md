@@ -581,3 +581,7 @@ Attribute-based routing: Web API 2 generally supports a new type of routing know
 Using Web API tools like Fiddler, we can perform unit testing in Web API. Fiddler is basically a free debugging proxy for any browser that can be used to compose and execute various HTTP requests to Web API and check HTTP response. It is simply used for testing restful web services. It allows one to inspect and check both incoming and outgoing data to monitor and modify requests and responses before the browser receives them.  Below is given some setting that is needed to be done fiddler:
 
 Fiddler – Compose Tab -> Enter Request Headers -> Enter Request Body and then execute.
+
+
+## What is the difference between method hiding and method overriding in C#?
+In method overriding, when base class reference variable pointing to the object of the derived class, then it will call the overridden method in the derived class. In the method hiding, when base class reference variable pointing to the object of the derived class, then it will call the hidden method in the base class.
