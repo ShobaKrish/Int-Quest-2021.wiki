@@ -668,3 +668,12 @@ public class CountWordFile
 Output:
 
 Number of words present in given file: 63
+
+
+How do you estimate a project 
+What % should b ethe contingency
+Automated code review
+Http to Https
+Parent class datattype
+Debug and release mode
+Have you ever deployed the code
