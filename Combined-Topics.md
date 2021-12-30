@@ -585,3 +585,5 @@ Fiddler – Compose Tab -> Enter Request Headers -> Enter Request Body and then 
 
 ## What is the difference between method hiding and method overriding in C#?
 In method overriding, when base class reference variable pointing to the object of the derived class, then it will call the overridden method in the derived class. In the method hiding, when base class reference variable pointing to the object of the derived class, then it will call the hidden method in the base class.
+
+## In Call by value, a copy of the variable is passed whereas in Call by reference, a variable itself is passed
