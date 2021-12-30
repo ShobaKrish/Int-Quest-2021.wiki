@@ -621,3 +621,12 @@ class Geeks {
 Given String : GeeksForGeeks
 New String1 : GeorGeeks
 New String2 : GeeksGeeks
+
+
+## What is two way data binding in Angular 8?
+The two-way binding has a feature to update data from component to view and vice-versa. In two-way databinding, automatic synchronization of data happens between the Model and the View. Here, change is reflected in both components.
+Angular's two-way binding syntax is a combination of square brackets and parentheses, [()]. The [()] syntax combines the brackets of property binding, [], with the parentheses of event binding, (), as follows.
+
+src/app/app.component.html
+content_copy
+<app-sizer [(size)]="fontSizePx"></app-sizer>
