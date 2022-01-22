@@ -42,11 +42,11 @@ MediaTypeFormatter – It is the base class that helps to handle serializing and
 BefferedMediaTypeFormatter – It signifies a helper class to allow asynchronous formatter on top of the asynchronous formatter infrastructure.
 
 
-What is Serialization in C#?
+## What is Serialization in C#?
  
-Serialization in C# is the process of bringing an object into a form that it can be written on stream. It's the process of converting the object into a form so that it can be stored on a file, database, or memory; or, it can be transferred across the network. Its main purpose is to save the state of the object so that it can be recreated when needed.
+Serialization in C# is the process of bringing an object into a form that it can be written on stream. It's the process of converting the object into a ( stream of bytes)form so that it can be stored on a file, database, or memory; or, it can be transferred across the network. Its main purpose is to save the state of the object so that it can be recreated when needed.
  
-serialization
+serialization![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/serialization-and-deserialization-in-c-sharp/Images/Serialization.PNG)
 
 ## What is model binding in web API?
  
