@@ -52,6 +52,9 @@ serialization![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/seri
  
 Model Binding is the most powerful mechanism in Web API 2. It enables the response to receive data as per requester choice. i.e. it may be from the URL either form of Query String or Route data OR even from Request Body. It's just the requester has to decorate the action method with [FromUri] and [FromBody] as desired
 
+## How does a model binder work?
+Image result for model binding in web api
+The model binding refers to converting the HTTP request data (from the query string or form collection) to an action method parameters. These parameters can be of primitive type or complex type.
 
 ## 10. Can we use Web API with traditional ASP.Net Forms?
 A: Web API can easily be used with ASP.Net Forms. You can add Web API Controller and route in Application Start method in Global.asax file.
