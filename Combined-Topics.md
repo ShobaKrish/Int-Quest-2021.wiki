@@ -27,11 +27,12 @@ Install-Package Microsoft.AspNet.Odata
 A: The advantages of using ASP.Net Web API are mentioned below:
 
 It completes support for routing
-+6Is works as HTTP using standard HTTP verbs such as GET, DELETE, POST, PUT, to name a few, for all CRUD operations
-It can be hosted in IIS as well as self-host outside of IIS
+Supports full features of HTTP (like Get,Put,Post,Delete for CRUD operations).
+Widely supported clients like browsers and mobiles.
+It Can be hosted in IIS or outside of IIS(self hosted).
 It supports OData
 It supports validation and model binding
-The response is generated in XML or JSON format by using MediaTypeFormatter
+It supports non-soap based services like xml or json string.(MediaTypeFormatter)
 
 
 ## What are Media type formatters in Web API?
@@ -39,6 +40,13 @@ A: The Media type formatter in Web API include:
 
 MediaTypeFormatter – It is the base class that helps to handle serializing and deserializing strongly-typed objects.
 BefferedMediaTypeFormatter – It signifies a helper class to allow asynchronous formatter on top of the asynchronous formatter infrastructure.
+
+
+What is Serialization in C#?
+ 
+Serialization in C# is the process of bringing an object into a form that it can be written on stream. It's the process of converting the object into a form so that it can be stored on a file, database, or memory; or, it can be transferred across the network. Its main purpose is to save the state of the object so that it can be recreated when needed.
+ 
+serialization
 
 ## What is model binding in web API?
  
