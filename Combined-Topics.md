@@ -720,3 +720,40 @@ Note: So in your example, you are calling the "Hello" method on the "Test" class
 Now press F5 to execute it.
 
 ![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/UploadFile/rohatash/inherit-multiple-interfaces-with-the-same-method-name-in-C-Sharp/Images/Interface-3.jpg)
+
+93.	##  2types of DataType:
+###  Value type :
+1.They holds data directly 2.It is stored in stack memory 3.It cannot be null
+### Reference Type:
+ 1.They doesnt hold the data directly.They hold the address on which the actual data present. 2.It is stored in heap memory 3.It can work with null reference type
+## Value type
+
+bool
+byte
+char
+decimal
+double
+enum
+float
+int
+long
+sbyte
+short
+struct
+uint
+ulong
+ushort
+
+### The followings are reference type data types:
+
+String
+Arrays (even if their elements are value types)
+Class
+Delegate
+
+
+## Why string is reference data type?
+So String is a Reference type, because its does not have default allocation size
+
+
+## PAss by value vs pass by reference
