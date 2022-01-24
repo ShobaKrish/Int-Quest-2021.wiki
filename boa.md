@@ -15,3 +15,14 @@ virtual keyword necessry to be overridden
 static class
 protected and internal
 design patterens
+
+
+======================
+
+How do you estimate a project 
+What % should b ethe contingency
+Automated code review
+Http to Https
+Parent class datattype
+Debug and release mode
+Have you ever deployed the code
