@@ -679,12 +679,44 @@ public class CountWordFile
 Output:
 
 Number of words present in given file: 63
+===============================
 
+## How to call interface with same method name ?
 
-How do you estimate a project 
-What % should b ethe contingency
-Automated code review
-Http to Https
-Parent class datattype
-Debug and release mode
-Have you ever deployed the code
+Through Explicit interface implementation
+
+using System;  
+interface I1  
+{  
+    void Hello();  
+}  
+interface I2 
+{  
+    void Hello();  
+}  
+class Test : I1, I2  
+{  
+    void I1.Hello()  
+    {  
+        Console.WriteLine("Hello to all-I1");  
+    }  
+    void I2.Hello()  
+    {  
+        Console.WriteLine("Hello to all-I2");  
+    }  
+}  
+public class interfacetest  
+{  
+    public static void Main()  
+    {  
+        I1 Obj1 = new Test();  
+        Obj1.Hello();  
+        I2 Obj2 = new Test();  
+        Obj2.Hello();  
+    }  
+}
+Note: So in your example, you are calling the "Hello" method on the "Test" class. However, Test implements both Hello functions. Therefore, it can be treated as both for one object. So you need to assign an object of that class to a variable defined as that specific interface.
+
+Now press F5 to execute it.
+
+![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/UploadFile/rohatash/inherit-multiple-interfaces-with-the-same-method-name-in-C-Sharp/Images/Interface-3.jpg)
