@@ -596,6 +596,10 @@ Fiddler – Compose Tab -> Enter Request Headers -> Enter Request Body and then 
 
 ## What is the difference between method hiding and method overriding in C#?
 In method overriding, when base class reference variable pointing to the object of the derived class, then it will call the overridden method in the derived class. In the method hiding, when base class reference variable pointing to the object of the derived class, then it will call the hidden method in the base class.
+Method hiding  is also known as Method Shadowing
+In method hiding, you can hide the implementation of the methods of a base class from the derived class using the new keyword. Or in other words, in method hiding, you can redefine the method of the base class in the derived class by using the new keyword.
+
+
 
 ## In Call by value, a copy of the variable is passed whereas in Call by reference, a variable itself is passed
 
@@ -757,3 +761,20 @@ So String is a Reference type, because its does not have default allocation size
 
 
 ## PAss by value vs pass by reference
+
+
+
+## What is difference between .NET Core and .NET Framework?
+Net Core does not support desktop application development and it rather focuses on the web, windows mobile, and windows store. . Net Framework is used for the development of both desktop and web applications as well as it supports windows forms and WPF applications.
+
+ NET Core is Cross-Platform.
+. NET Core is Open Source.
+
+## HTTPS is HTTP with encryption. The difference between the two protocols is that HTTPS uses TLS (SSL) to encrypt normal HTTP requests and responses. As a result, HTTPS is far more secure than HTTP
+
+
+## A Clustered index is a type of index in which table records are physically reordered to match the index. A Non-Clustered index is a special type of index in which logical order of index does not match physical stored order of the rows on disk.
+
+ In a non-clustered index, the leaf pages of the index do not contain any actual data, but instead contain pointers to the actual data.
+
+## A web service is a web application which is basically a class consisting of methods that could be used by other applications. It also follows a code-behind architecture such as the ASP.NET web pages, although it does not have a user interface
