@@ -30,3 +30,8 @@ There are four ways of hosting a WCF service.
  1. IIS hosting
  1. Windows Activation Services hosting (WAS)
 
+## What are the ways to create a WCF Client?
+There are two ways to create a WCF Client or calling a WCF Service as:
+
+* WCF Proxy
+* Channel factory
