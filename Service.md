@@ -19,8 +19,23 @@ WCF binding specifies how the service and client will communicate with each othe
 Contract (What)
 WCF contract specifies what the service contains. WCF has five types of contracts: service contract, operation contract, data contract, message contract and fault contract. Each contract defines certain behavior.
 
+[ServiceContract]  
+public interface ITest  
+{    
+ [OperationContract]    
+ string ShowMessage(string strMsg);  
+}  
+public class Service: ITest  
+{    
+ public string ShowMessage(string strMsg)    
+
+
+
 ## WCF vs web service
 Web services support only one protocol- HTTP and HTTPS during communication, but WCF supports more protocols like- HTTP, TCP, and MSMQ that can be extended for a comprehensive solution, reliable session, and transactions. It signifies WCF is more adaptable to work together for a variety of software
+
+The difference between WCF and ASMX or ASP.net web service is that ASMX is designed to send and receive messages using SOAP over HTTP only. While the WCF can exchange messages using any format over any transport protocol
+
 
 ## What are the various ways of hosting a WCF service?
 There are four ways of hosting a WCF service.
@@ -35,3 +50,71 @@ There are two ways to create a WCF Client or calling a WCF Service as:
 
 * WCF Proxy
 * Channel factory
+
+## Name the namespace that is used to access WCF service?
+
+System.ServiceModel is used to access WCF service
+
+## 19)   List out the types of binding available in WCF?
+
+The types of binding available in WCF are
+
+BasicHttpBinding
+NetTcpBinding
+WSHttpBinding
+NetMsmqBinding
+
+
+
+HomeArticlesWcfDifference Between WCF An..
+YouTube VideosInterview eBooksLearning PathsUnlimited Live Training
+Difference between WCF and Web Service
+ Shailendra Chauhan Print  2 min read  
+ 20 Mar 2014 29 Aug 2018 Intermediate 155K Views
+.NET provides various options for creating services under .NET Framework. Before WCF, ASP.NET Web Services are used to create service in .NET Framework. Now WCF is the latest programming model for building and developing the service-oriented application.
+
+WebService is language independent and Web Services communicate by using standard web protocols and data formats, such as - Http, XML, Soap.
+
+WCF allows applications to communicate with each other in the distributed environment. WCF is a set of technologies that covers ASMX web services, Web Services Enhancements (WSE), .NET Remoting and MSMQ. In this article, you will learn the difference between ASP.NET Web Service and WCF.
+
+
+Difference between WCF and ASP.NET Web Service
+WCF	ASP.NET Web Service
+ServiceContract and OperationContract attributes are used for defining WCF service.	
+WebService and WebMethod attributes are used for defining web service.
+
+Supports various protocols like HTTP, HTTPS, TCP, Named Pipes and MSMQ.	Supports only HTTP, HTTPS protocols.
+Hosted in IIS, WAS (Windows Activation Service), Self-hosting, Windows Service.	Hosted only in IIS.
+
+Supports security, reliable messaging, transaction and AJAX and REST supports.	
+Support security but is less secure as compared to WCF.
+
+Supports DataContract serializer by using System.Runtime.Serialization.	
+Supports XML serializer by using System.Xml.Serialization.
+
+
+Supports One-Way, Request-Response and Duplex service operations.	
+Supports One-Way and Request-Response service operations.
+
+WCF are faster than Web Services.	
+Web Services are slower than WCF
+
+Hash Table can be serialized.	
+Hash Table cannot be serialized. It can serializes only those collections which implement IEnumerable and ICollection.
+
+Unhandled Exceptions does not return to the client as SOAP faults. WCF supports better exception handling by using FaultContract.	
+Unhandled Exceptions returns to the client as SOAP faults.
+
+Supports XML, MTOM, Binary message encoding.	
+Supports XML and MTOM (Message Transmission Optimization Mechanism) message encoding.
+
+Supports multi-threading by using ServiceBehaviour class.	
+Doesn’t support multi-threading.
+
+
+## Windows Communication Foundation (WCF) is a framework for building service-oriented applications. Using WCF, you can send data as asynchronous messages from one service endpoint to another. A service endpoint can be part of a continuously available service hosted by IIS, or it can be a service hosted in an application.
+
+## What is difference between Web API and WCF in C#?
+WCF is used for developing SOAP-based services whereas Web API is used for both SOAP-based and RESTful services. WCF does not offer any support for MVC features whereas Web API supports MVC features. WCF supports HTTP, UDP, and custom transport protocol whereas Web API supports only HTTP protocol.
+
+
