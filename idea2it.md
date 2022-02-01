@@ -12,3 +12,5 @@ Exec reader and scalar
 Connected and disconnected architecture (Dataset and dataread)
 
 CTE and Temp 
+Extension method
+Design pattern :Diff between singleton and transcient design pattern
