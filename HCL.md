@@ -1,30 +1,4 @@
-1. Version of Web API
-Web API 2 - Current	.NET Framework 4.5
-2. get and post
-3.
-## 4.What are the types of HTTP Error?
-HTTP ERROR 401 (UNAUTHORIZED) ...
-HTTP ERROR 400 (BAD REQUEST) ...
-HTTP ERROR 403 (FORBIDDEN) ...
-HTTP ERROR 404 (NOT FOUND) ...
-HTTP ERROR 500 (INTERNAL SERVER ERROR)
 
-5.authentication
-6.return type
-# ### Void
-# ### HttpResponseMessage
-# ### IHttpActionResult (new in Web API 2.0)
-# ### Some other data type
-
-The interface IHttpActionResult contains one any only one method called “ExecuteAsync”. Here is the definition of the interface: 
-
-public interface IHttpActionResult
-
-{
-
-    Task<HttpResponseMessage> ExecuteAsync(CancellationToken cancellationToken);
-
-}  
 7.Solid 
 8.Design pattern
 9.
