@@ -65,20 +65,16 @@ WSHttpBinding
 NetMsmqBinding
 
 
-
-HomeArticlesWcfDifference Between WCF An..
-YouTube VideosInterview eBooksLearning PathsUnlimited Live Training
-Difference between WCF and Web Service
- Shailendra Chauhan Print  2 min read  
- 20 Mar 2014 29 Aug 2018 Intermediate 155K Views
-.NET provides various options for creating services under .NET Framework. Before WCF, ASP.NET Web Services are used to create service in .NET Framework. Now WCF is the latest programming model for building and developing the service-oriented application.
+ 
+## Difference between WCF and Web Service
+ .NET provides various options for creating services under .NET Framework. Before WCF, ASP.NET Web Services are used to create service in .NET Framework. Now WCF is the latest programming model for building and developing the service-oriented application.
 
 WebService is language independent and Web Services communicate by using standard web protocols and data formats, such as - Http, XML, Soap.
 
 WCF allows applications to communicate with each other in the distributed environment. WCF is a set of technologies that covers ASMX web services, Web Services Enhancements (WSE), .NET Remoting and MSMQ. In this article, you will learn the difference between ASP.NET Web Service and WCF.
 
 
-Difference between WCF and ASP.NET Web Service
+## Difference between WCF and ASP.NET Web Service
 WCF	ASP.NET Web Service
 ServiceContract and OperationContract attributes are used for defining WCF service.	
 WebService and WebMethod attributes are used for defining web service.
