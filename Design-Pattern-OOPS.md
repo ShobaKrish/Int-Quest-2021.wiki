@@ -130,3 +130,40 @@ method overriding, when the subclass have the same method with the same signatur
  ## Abstract methods do not provide an implementation and forces the derived classes to override the method.
 
 ---------
+
+-----Design pattern---------
+ 
+
+## What is Singleton design pattern with example?
+ 
+Use the Singleton pattern when a class in your program should have just a single instance available to all clients; 
+for example, ## a single database object shared by different parts of the program
+
+
+##  The following are the common characteristics of a singleton pattern.
+Private and parameterless single constructor
+Sealed class.
+Static variable to hold a reference to the single created instance
+A public and static way of getting the reference to the created instance.
+
+Advantages of Singleton Design Pattern
+ 
+## The advantages of a Singleton Pattern are,
+Singleton pattern can implement interfaces.
+Can be lazy-loaded and has Static Initialization.
+It helps to hide dependencies.
+It provides a single point of access to a particular instance, so it is easy to maintain.
+Disadvantages of Singleton Design Pattern
+ 
+## The disadvantages of a Singleton Pattern are,
+Unit testing is a bit difficult as it introduces a global state into an application
+Reduces the potential for parallelism within a program by locking.
+
+## SINGLETON VS STATIC CLASS
+A Singleton can implement interfaces, inherit from other classes and allow inheritance. While a static class cannot inherit their instance members. So Singleton is more flexible than static classes and can maintain state.
+Singleton Objects stored on heap while static class stored in stack.
+Singleton Objects can have constructor while Static Class cannot.
+Singleton Objects can dispose but not static class.
+Singleton Objects can clone but not with static class.
+
+-----Design pattern----------------
