@@ -237,3 +237,364 @@ Singleton Objects can dispose but not static class.
 Singleton Objects can clone but not with static class.
 
 -----Design pattern----------------
+## 16. dependency injecton:
+
+DI is a design pattern and with the help of this, we will develop a loosely coupled code.
+We can develop DI with different ways,
+
+Constructor Injection
+Property Injection
+Method Injection
+
+In the folder BusinessLayer, make a class- SchoolBusinessLayer.cs and one interface- ISchoolBusinessLayer.cs
+SimilarinDataAccessLayer. Make a class- SchoolDataAccessLayer.cs and one interface- ISchoolDataAccesslayer.cs.
+
+Throughout the project development, we never created any object. We communicated with one layer and another with the help of an interface.
+
+Implement this method in SchoolBusinessLayer.cs. This method gets data from DataAccessLayer.
+
+For this, in Constructor of SchoolBusinessLayer, inject ISchoolDataAccessLayer.
+
+![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/implement-dependency-injection-in-web-api/Images/ISchoolDataAccessLayer.jpg)
+-----------------------------
+
+
+
+ 
+
+Factory design pattern:
+ “A factory is an object which is used for creating other objects”. 
+As per the definition of Factory Design Pattern, the Factory Design Pattern create an object without exposing the object creation logic to the client and the client refers to the newly created object using a common interface.
+
+----------------------------------------------------------------ans----------------------------
+
+## SOLID principles are the design principles that enable us to manage most of the software design problems.
+pROVIDE US THE WAY TO MOVE FROM TIGHTLY COUPLED TO LOOSELY COUPLED
+
+S: Single Responsibility Principle (SRP)
+O: Open closed Principle (OCP)
+L: Liskov substitution Principle (LSP)
+I: Interface Segregation Principle (ISP)
+D: Dependency Inversion Principle (DIP)
+
+Single Responsibility Principle (SRP)
+It says that every class should have single responsibility. A class should not have more than one reason to change.
+
+Example
+
+Suppose, you have created a class XmlValidator for XML validation, which has the responsibility to validate XML.
+
+If there is a need to update XML, then a separate class should be created for the same. XmlValidator class should not be used for updating XML. 
+
+public class XmlValidator   
+    {  
+  
+        public void Validate()  
+        {  
+  
+              
+        }  
+         
+    }   
+For updating a new class, it should be created. 
+
+public class XmlUpdate  
+    {  
+  
+        public void DoUpdate()  
+        {  
+  
+  
+        }  
+  
+  
+    }
+
+-------------
+
+## Open Close Principle (OCP)
+A class should be open for an extension and closed for the modification.
+
+Example
+
+Suppose, we have a class name Customer, which has a property InvoiceNumber, which has an integer type 
+
+public class Customer  
+    {  
+        public int InvoiceNumber  
+        {  
+            get;  
+            set;  
+  
+        }  
+    }   
+In the future, if the requirement changes now, InvoiceNumber should be alphanumeric rather than only an integer. Hence, in this case, you should create a subclass CustomerNew with a same property but different datatype rather than modifying the previous one. 
+
+public class CustomerNew : Customer  
+    {  
+  
+        public new String InvoiceNumber  
+        {  
+            get;  
+            set;  
+  
+        }  
+    }
+
+-------
+
+## Liskov Substitution Principle (LSP)
+A parent object should be able to replace its child during runtime polymorphism.
+
+Example
+
+Suppose, you have two classes, Cooler and Fan, both are inherited from a common interface named ISwitch, which has three methods- On, Off and Regulate. 
+
+
+public interface ISwitch  
+    {  
+        void On();  
+        void Off();  
+    }  
+  
+    public class Cooler : ISwitch  
+    {  
+        public void On()  
+        {  
+              
+        }  
+        public void Off()  
+        {  
+  
+        }  
+  
+        public void Regulate()  
+        {  
+  
+        }  
+  
+    }  
+  
+    public class Fan : ISwitch  
+    {  
+        public void On()  
+        {  
+  
+        }  
+  
+        public void Off()  
+        {  
+  
+        }  
+        public void Regulate()  
+        {  
+  
+        }  
+  
+    }  
+  
+    public class MainClass  
+    {  
+        public void AddObject()  
+        {  
+            List<ISwitch> Switch = new List<ISwitch>();  
+            Switch.Add(new Cooler());  
+            Switch.Add(new Fan());  
+            
+            foreach (var o in Switch)  
+            {  
+                o.Regulate();  
+            }  
+        }  
+    }   
+Everything was fine until a new class introduced for same interface named Bulb, which has only two methods On and Off. It does not have Regulate method. Thus Bulb class is given below. 
+
+public class Bulb : ISwitch  
+    {  
+        public void On()  
+        {  
+  
+        }  
+  
+        public void Off()  
+        {  
+  
+        }  
+        public void Regulate()  
+        {  
+            throw new NotImplementedException();  
+        }  
+  
+    }   
+Now, AddObject method will be updated, as shown below. 
+
+public void AddObject()  
+        {  
+            List<ISwitch> Switch = new List<ISwitch>();  
+            Switch.Add(new Cooler());  
+            Switch.Add(new Fan());  
+            Switch.Add(new Bulb());            
+  
+            foreach (var o in Switch)  
+            {  
+                o.Regulate();  
+            }  
+        }   
+In this case, Regulate method will throw an error.
+
+One horrible solution to this problem is to put an if condition. 
+
+foreach (var o in Switch)  
+            {  
+  
+if(o is Bulb)  
+    continue;  
+  
+                o.Regulate();  
+            }   
+This is an example of bad design, if above condition is used somewhere, it clearly means that there is a violation of LSK principle. 
+
+
+## Interface Segregation Principle (ISP)
+Client specific interfaces are better than general purpose interfaces.
+
+Suppose, we have one interface for clicking.
+
+
+public interface IClick{   
+    void onClick(Object obj);  
+}  
+
+As time passes, new requirement comes for adding one more function onLongClick. You need to add this method in already created interface.
+
+
+public interface IClick{   
+    void onClick(Object obj);  
+    void onLongClick(Object obj);  
+}  
+
+After some time, one new requirement comes for adding function for touch also and you need to add the method in the same interface
+
+
+public interface IClick{   
+    void onClick(Object obj);  
+    void onLongClick(Object obj);  
+    void onTouch(Object obj);  
+}  
+
+At this point, you need to decide to change the name of interface too because touch is different than click.
+
+In this way, this interface becomes a problem—generic and polluted. At this stage, ISP comes into play. 
+
+Why Generic Interface creates problem?
+Suppose, some clients need only onClick function and some need only onTouch function, then one will be useless for both. Hence ISP gives the solution, which splits the interface into two interfaces.
+
+ITouch and IClick. The client which has required onClick can implement IClick, which needs onTouch. It can implement ITouch and when it needs both, it can implement both.
+
+
+public interface IClick{   
+    void onClick(Object obj);  
+    void onLongClick(Object obj);  
+}  
+  
+public interface ITouch{   
+    void onClick(Object obj);  
+    void onTouch(Object obj);  
+}
+
+---------------
+
+
+## Dependency Inversion Principle (ISP)
+It states two points, where the first point is a higher level module, which should not depend on a low level module. Both should depend on abstraction. The second point is abstraction, which should not depend on detail. 
+Detail should depend on abstraction.
+
+In other words, no object should be created inside a class. They should be passed or injected from outside. When it  is received, it will be an interface rather than a class.
+
+This is also a bad design. 
+
+class Student  
+{  
+    // Handle to EventLog writer to write to the logs  
+    LogWriter writer = null;  
+Public Student(LogWriter writer)  
+    {  
+  
+     This.writer = writer;  
+}  
+    // This function will be called when the student has problem  
+    public void Notify(string message)  
+    {  
+        writer.Write(message);  
+    }  
+}   
+The written classes given above are bad designs because in the case of a change in LogWrite, you have to disturb Student class. We should use an interface inside Student instead of a class.
+
+With Dependency Injection, the code is given, as shown below. 
+
+class Student  
+{  
+    // Handle to EventLog writer to write to the logs  
+    ILogWriter writer = null;  
+Public Student(ILogWriter writer)  
+    {  
+  
+      This.writer = writer;  
+}  
+    // This function will be called when the student has problem  
+    public void Notify(string message)  
+    {  
+        writer.Write(message);  
+    }  
+}  
+
+SOLID: 
+
+Single responsibility principle-Every software module should have only one reason to change.”
+
+To simplify the coding process, we choose 3-layer architecture to implement this project. Our application includes three layers: API, Application, Entity, and Infrastructure (a.k.a. Data Access Layer).
+![](https://media.enlabsoftware.com/wp-content/uploads/2021/09/07143401/Project-Structure-Modules-in-SOLID-principles-in-C.png)
+As you can see in the above screenshot, each layer is designed for one responsibility:
+
+API: Handle requests from clients.
+Application: Process business logic.
+Data Access Layer: 
+Entities: POCO classes, construction, and model validation.
+Infrastructure: Communicate with the database (Persistent Layer).
+ 
+
+Open/Closed Principle
+“Software entities (classes, modules, functions, etc.) should be open for extension, but closed for modification.”
+
+
+"Open for extension."
+It means that the module’s behavior can be extended. When the requirements of the application change, you can extend the module with new behaviors that adapt to those changes.
+"Closed for modification."
+The source code of such a module is inviolate when you extend the module's behavior. You shouldn't refactor and modify the existing code for the module until bugs are detected. The reason is the source code has already passed the unit testing, so changing it can affect other existing functionalities.
+
+
+Liskov Substitution Principle
+“You should be able to use any derived class instead of a parent class and have it behave in the same manner without modification.”
+
+
+This principle clearly states that when you have a parent class and a child class in your project, the child class can be a substitution of the parent class without changing the correctness of the application.
+
+Interface Segregation Principle
+“Clients should not be forced to implement interfaces they don't use. Instead of one fat interface, many small interfaces are preferred based on groups of functions, each one serving one submodule.”
+
+Dependency Inversion Principle
+It’s the last principle in SOLID and states two critical parts as follows:
+
+High-level modules should not depend on low-level modules. Both should depend on abstractions (interface).
+Abstractions should not depend upon details. Details should depend on abstractions.
+
+------------------
+
+
+
+
+
+
+
+
+
