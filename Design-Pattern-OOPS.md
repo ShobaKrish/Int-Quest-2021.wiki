@@ -67,7 +67,10 @@ Console.WriteLine(Math.Round(Math.Abs(dub)));
 // 3.14  
 // -4  
 // 3  
---------------------------------------------------
+=================OOPS--------------------------------------------------
+## 14.Purpose of constructor
+The main use of constructors is to initialize the private fields of the class while creating an instance for the class. When you have not created a constructor in the class, the compiler will automatically create a default constructor of the class
+
 
 ### Methods Overloading
 
@@ -201,7 +204,7 @@ method overriding, when the subclass have the same method with the same signatur
 
 ---------
 
------Design pattern---------
+ # Design pattern 
  
 
 ## What is Singleton design pattern with example?
@@ -236,7 +239,7 @@ Singleton Objects can have constructor while Static Class cannot.
 Singleton Objects can dispose but not static class.
 Singleton Objects can clone but not with static class.
 
------Design pattern----------------
+
 ## 16. dependency injecton:
 
 DI is a design pattern and with the help of this, we will develop a loosely coupled code.
@@ -256,13 +259,10 @@ Implement this method in SchoolBusinessLayer.cs. This method gets data from Data
 For this, in Constructor of SchoolBusinessLayer, inject ISchoolDataAccessLayer.
 
 ![](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/implement-dependency-injection-in-web-api/Images/ISchoolDataAccessLayer.jpg)
------------------------------
-
-
-
+-----Design pattern---------------------------------------------
  
 
-Factory design pattern:
+## Factory design pattern:
  “A factory is an object which is used for creating other objects”. 
 As per the definition of Factory Design Pattern, the Factory Design Pattern create an object without exposing the object creation logic to the client and the client refers to the newly created object using a common interface.
 
@@ -277,7 +277,7 @@ L: Liskov substitution Principle (LSP)
 I: Interface Segregation Principle (ISP)
 D: Dependency Inversion Principle (DIP)
 
-Single Responsibility Principle (SRP)
+## Single Responsibility Principle (SRP)
 It says that every class should have single responsibility. A class should not have more than one reason to change.
 
 Example
@@ -486,7 +486,7 @@ At this point, you need to decide to change the name of interface too because to
 
 In this way, this interface becomes a problem—generic and polluted. At this stage, ISP comes into play. 
 
-Why Generic Interface creates problem?
+## Why Generic Interface creates problem?
 Suppose, some clients need only onClick function and some need only onTouch function, then one will be useless for both. Hence ISP gives the solution, which splits the interface into two interfaces.
 
 ITouch and IClick. The client which has required onClick can implement IClick, which needs onTouch. It can implement ITouch and when it needs both, it can implement both.
@@ -589,13 +589,6 @@ High-level modules should not depend on low-level modules. Both should depend on
 Abstractions should not depend upon details. Details should depend on abstractions.
 
 ------------------
-
-## 14.Purpose of constructor
-The main use of constructors is to initialize the private fields of the class while creating an instance for the class. When you have not created a constructor in the class, the compiler will automatically create a default constructor of the class
-
-
-
-
 
 
 
