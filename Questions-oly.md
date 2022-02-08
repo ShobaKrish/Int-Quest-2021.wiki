@@ -89,3 +89,18 @@ How do you estimate a project
 What % should b ethe contingency
 Automated code review
 
+Mindtree:
+
+
+## 7.Rank
+## 8.Rownumber
+
+## 9. Rows to columns using Pivot
+## 10.Types of normalisation
+ 
+
+## 11.Union ,Unionall diff
+## 12.PAss data between one comp to another (Input and Output)
+## 13.LAzy loading and where it si implemented and syntax (Keyword)
+
+## 15. Directives and types
