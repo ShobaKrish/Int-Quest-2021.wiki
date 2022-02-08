@@ -62,3 +62,30 @@ Server side session
 Session types
  Disadv of asp.net postback
 Authentication how it happen in ur project and its workflow
+
+
+Mind tree:
+var dynamic
+object
+value ref type
+optional parameter in c#
+
+master n user control
+ispostback
+string nd string builder
+clustered n non clustered
+interface with same name
+pass by value and pass by reference
+
+static field
+virtual keyword necessry to be overridden
+static class
+protected and internal
+design patterens
+
+accenture
+
+How do you estimate a project 
+What % should b ethe contingency
+Automated code review
+
