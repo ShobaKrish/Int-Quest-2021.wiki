@@ -1,3 +1,22 @@
+HTC:
+1.Delete and Truncate diff(Transaction)
+2.Union ,Union All, Intersect, Minus
+3.Types of generation in Grabage collector
+4.Dispose and Finalise
+5.Index inSQL
+6.Types of join(cross join,self join)
+7.var and dynamic
+8.Const and readonly
+9.How to secure web config file hosted in remote machine
+10.Partial class
+11.User control and custom control with example
+12. How you convert forms into sections in asp.net
+
+
+
+
+UST:
+
 1. Memory management in c#
 2. generation of object assigned by Garbage collector
 3. Stck and heap
