@@ -68,4 +68,43 @@ This cursor will fetch exactly the same set of data but it does it on a row by r
 12.Whether update and delete is possible in function
 13.where temp variables are stored in which db
 tempdb
+
+
+
+“Database normalization is the process of restructuring a relational database in accordance with a series of so-called normal forms in order to reduce data redundancy and improve data integrity.  
+ 
+
+Database normalization
+Database Normalization is a process and it should be carried out for every database you design. The process of taking a database design, and apply a set of formal criteria and rules, is called Normal Forms.
+
+The database normalization process is further categorized into the following types:
+
+First Normal Form (1 NF)
+Second Normal Form (2 NF)
+Third Normal Form (3 NF)
+Boyce Codd Normal Form or Fourth Normal Form ( BCNF or 4 NF)
+Fifth Normal Form (5 NF)
+Sixth Normal Form (6 NF)
+
+## Rank (Second highest salary)
+
+select EMPID, Name,Salary,  
+RANK() over (order by Salary desc) as _Rank,  
+DENSE_RANK () over (order by Salary desc) as DenseRank ,  
+ROW_NUMBER() over (order by Salary desc) as RowNumber from Employee
+
+![Rank ](https://csharpcorner-mindcrackerinc.netdna-ssl.com/article/rank-denserank-and-rownumber-functions-in-sql-server/Images/image003.jpg)
+
+
+
+NTILE(N)
+
+It divides the number of rows as per specified partition and assigns unique value in the partition.
+SELECT *, 
+       NTILE(2) OVER(
+       ORDER BY Marks DESC) Rank
+FROM ExamResult
+ORDER BY rank;![](https://www.sqlshack.com/wp-content/uploads/2019/07/ntilen-sql-rank-function.png)
+
+
 ----------------SQL--------------------------
