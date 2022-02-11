@@ -72,6 +72,7 @@ Console.WriteLine(Math.Round(Math.Abs(dub)));
 The main use of constructors is to initialize the private fields of the class while creating an instance for the class. When you have not created a constructor in the class, the compiler will automatically create a default constructor of the class
 
 
+
 ### Methods Overloading
 
 Same name but different signatures
@@ -590,7 +591,8 @@ Abstractions should not depend upon details. Details should depend on abstractio
 
 ------------------
 
-
-
-
+## Partial class: 
+With partial classes, you can physically separate a class into multiple files.
+During compilations, it compiles to one single class
+![image](https://user-images.githubusercontent.com/42432216/153647386-f83bded0-1b40-40fa-8786-6a03e440370e.png)
 
