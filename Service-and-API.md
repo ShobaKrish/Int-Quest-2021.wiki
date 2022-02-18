@@ -1,7 +1,32 @@
-1. Version of Web API
+## 1. Version of Web API
 Web API 2 - Current	
 .NET Framework 4.5
- 
+
+ ## Conventional and attribute based routing:
+
+public static class WebApiConfig
+{
+                public static void Register(HttpConfiguration config)
+    {
+        config.MapHttpAttributeRoutes();
+    
+                // school route
+        config.Routes.MapHttpRoute(
+            name: "School",
+            routeTemplate: "api/myschool/{id}",
+            defaults: new { controller="school", id = RouteParameter.Optional }
+            constraints: new { id ="/d+" }
+        );
+
+                // default route
+        config.Routes.MapHttpRoute(
+            name: "DefaultApi",
+            routeTemplate: "api/{controller}/{id}",
+            defaults: new { id = RouteParameter.Optional }
+        );
+    }
+}
+
 ## Can we self host Web API?
 You can self-host a web API in your own host process. New applications should use OWIN to self-host Web API. See Use OWIN to Self-Host ASP.NET Web API 2
 
