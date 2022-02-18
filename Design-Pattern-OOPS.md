@@ -68,6 +68,11 @@ Console.WriteLine(Math.Round(Math.Abs(dub)));
 // -4  
 // 3  
 =================OOPS--------------------------------------------------
+## Internal and protected 
+
+protected: The type or member can be accessed only by code in the same class , or in a class that is derived from that class . 
+internal: The type or member can be accessed by any code in the same assembly, but not from another assembly.
+
 ## 14.Purpose of constructor
 The main use of constructors is to initialize the private fields of the class while creating an instance for the class. When you have not created a constructor in the class, the compiler will automatically create a default constructor of the class
 
