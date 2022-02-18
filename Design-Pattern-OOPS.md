@@ -596,3 +596,45 @@ With partial classes, you can physically separate a class into multiple files.
 During compilations, it compiles to one single class
 ![image](https://user-images.githubusercontent.com/42432216/153647386-f83bded0-1b40-40fa-8786-6a03e440370e.png)
 
+ 
+ ##  Private Vs sealed class
+
+Private	
+Private classes cannot be declared directly inside the namespace.	
+We cannot create an instance of a private class.	
+Private Class members are only accessible within a declared class.	
+
+Sealed
+Sealed classes can be declared directly inside the namespace.
+We can create the instance of sealed class.
+Sealed class members are accessible outside the class through object.
+
+## Static vs Sealed 
+
+Static class:
+Cannot be instantiated i.e  we cannot have objects of this class. To access methods of this class, you can directly use classname.method.
+It is a sealed class i.e. this class cannot be inherited.
+It can only have static members.
+
+Sealed class: 
+This class Can be instantiated
+This class cannot be inherited
+
+
+
+## static vs singleton
+
+ Singleton:
+Singleton is a pattern and not a keyword. 
+This pattern ensures that a class has only one instance and provides a global point of access to it.
+A singleton allows a class for which there is just one, persistent instance across the lifetime of an application
+it created a single instance and that instance (reference to that instance) can be passed as a parameter to other methods, and treated as a normal object.
+A Singleton can implement interfaces, inherit from other classes and allow inheritance
+Singleton Objects stored on heap
+Singleton Objects can have constructor 
+
+Static:
+While a static class allows only static methods and and you cannot pass static class as parameter.
+Static class cannot be inherited 
+Static Class cannot have constructor
+static class stored in stack.
