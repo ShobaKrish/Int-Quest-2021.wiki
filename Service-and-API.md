@@ -1,8 +1,100 @@
 ## 1. Version of Web API
 Web API 2 - Current	
+
 .NET Framework 4.5
 
+## Exception Handling in ASP.NET Web API
+
+### HttpResponseException -The HttpResponseException type is a special case. This exception returns any HTTP status code that you specify in the exception constructor. For example, the following method returns 404, Not Found, if the id parameter is not valid.
+public Product GetProduct(int id)
+{
+    Product item = repository.Get(id);
+    if (item == null)
+    {
+        throw new HttpResponseException(HttpStatusCode.NotFound);
+    }
+    return item;
+}
+
+### Exception Filters - You can customize how Web API handles exceptions by writing an exception filter. An exception filter is executed when a controller method throws any unhandled exception that is not an HttpResponseException exception.
+### Registering Exception Filters  -There are several ways to register a Web API exception filter:
+
+By action
+By controller
+Globally
+
+### HttpError -The HttpError object provides a consistent way to return error information in the response body. The following example shows how to return HTTP status code 404 (Not Found) with an HttpError in the response body.
+
+
+
+## Exception filters
+
+Exception filters implement the System.Web.Http.Filters.IExceptionFilter interface. The simplest way to write an exception filter is to derive from the System.Web.Http.Filters.ExceptionFilterAttribute class and override the OnException method.
+
+Here is a filter that converts NotImplementedException exceptions into HTTP status code 501, Not Implemented:
+
+C#
+
+Copy
+namespace ProductStore.Filters
+{
+    using System;
+    using System.Net;
+    using System.Net.Http;
+    using System.Web.Http.Filters;
+
+    public class NotImplExceptionFilterAttribute : ExceptionFilterAttribute 
+    {
+        public override void OnException(HttpActionExecutedContext context)
+        {
+            if (context.Exception is NotImplementedException)
+            {
+                context.Response = new HttpResponseMessage(HttpStatusCode.NotImplemented);
+            }
+        }
+    }
+}
+
+There are several ways to register a Web API exception filter:
+
+By action
+By controller
+Globally
+To apply the filter to a specific action, add the filter as an attribute to the action:
+
+C#
+
+Copy
+public class ProductsController : ApiController
+{
+    [NotImplExceptionFilter]
+    public Contact GetContact(int id)
+    {
+        throw new NotImplementedException("This method is not implemented");
+    }
+}
+To apply the filter to all of the actions on a controller, add the filter as an attribute to the controller class:
+
+C#
+
+Copy
+[NotImplExceptionFilter]
+public class ProductsController : ApiController
+{
+    // ...
+}
+To apply the filter globally to all Web API controllers, add an instance of the filter to the GlobalConfiguration.Configuration.Filters collection. Exception filters in this collection apply to any Web API controller action.
+
+C#
+
+Copy
+GlobalConfiguration.Configuration.Filters.Add(
+    new ProductStore.NotImplExceptionFilterAttribute());
+
+
  ## Conventional and attribute based routing:
+Routing is how Web API matches a URI to an action. 
+Web API 2 supports a new type of routing, called attribute routing. As the name implies, attribute routing uses attributes to define routes. 
 
 public static class WebApiConfig
 {
