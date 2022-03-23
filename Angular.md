@@ -34,3 +34,11 @@ This method is just called after the ngAterViewInit() method. It is executed eve
 
 ngOnDestroy
 This method will be executed just before Angular destroys the components. This method is very useful for unsubscribing the observables and detaching the event handlers to avoid memory leaks. Actually, it is called just before the instance of the component is finally destroyed. This method called only once just before the component is removed from the DOM.
+
+
+
+Component is used to break up the application into smaller components. But Directive is used to design re-usable components, which is more behavior-oriented.
+
+Module in Angular refers to a place where you can group the components, directives, pipes, and services, which are related to the application. In case you are developing a website, the header, footer, left, center and the right section become part of a module. To define module, we can use the NgModule.
+
+The whole purpose of Angular decorators is to store metadata about a class, method, or property. When you configure a component, you are providing a metadata for that class that tells Angular that you have a component, and that component has a specific configuration.
